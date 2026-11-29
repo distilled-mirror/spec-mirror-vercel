@@ -191373,9 +191373,9 @@
                     "description": "Name for the sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores)."
                   },
                   "persistent": {
+                    "default": true,
                     "description": "Whether the sandbox persists its state across restarts via automatic snapshots. Defaults to true.",
-                    "type": "boolean",
-                    "default": true
+                    "type": "boolean"
                   },
                   "snapshotExpiration": {
                     "description": "Default snapshot expiration time in milliseconds. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox.",
@@ -193070,8 +193070,8 @@
                     "example": 300000
                   },
                   "persistent": {
-                    "type": "boolean",
-                    "description": "Whether the sandbox persists its state across restarts via automatic snapshots."
+                    "description": "Whether the sandbox persists its state across restarts via automatic snapshots.",
+                    "type": "boolean"
                   },
                   "snapshotExpiration": {
                     "description": "Default snapshot expiration time in milliseconds. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox.",
@@ -197351,9 +197351,9 @@
                     "description": "Name for the sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores)."
                   },
                   "persistent": {
+                    "default": true,
                     "description": "Whether the sandbox persists its state across restarts via automatic snapshots. Defaults to true.",
-                    "type": "boolean",
-                    "default": true
+                    "type": "boolean"
                   },
                   "snapshotExpiration": {
                     "description": "Default snapshot expiration time in milliseconds. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox.",
@@ -199125,9 +199125,9 @@
                     "description": "Name for the sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores)."
                   },
                   "persistent": {
+                    "default": true,
                     "description": "Whether the sandbox persists its state across restarts via automatic snapshots. Defaults to true.",
-                    "type": "boolean",
-                    "default": true
+                    "type": "boolean"
                   },
                   "snapshotExpiration": {
                     "description": "Default snapshot expiration time in milliseconds. Defaults to 7 days. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox.",
