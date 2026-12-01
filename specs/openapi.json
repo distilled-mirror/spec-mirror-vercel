@@ -22127,7 +22127,7 @@
                             "QUEUED",
                             "READY"
                           ],
-                          "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                          "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                           "example": "READY"
                         },
                         "target": {
@@ -24971,7 +24971,7 @@
                             "QUEUED",
                             "READY"
                           ],
-                          "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                          "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                           "example": "READY"
                         },
                         "readyStateReason": {
@@ -24984,7 +24984,7 @@
                             "ROLLING",
                             "STAGED"
                           ],
-                          "description": "Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic"
+                          "description": "The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production."
                         },
                         "regions": {
                           "items": {
@@ -25927,6 +25927,10 @@
                                               "entrypoint": {
                                                 "type": "string"
                                               },
+                                              "image": {
+                                                "type": "string",
+                                                "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                              },
                                               "instances": {
                                                 "additionalProperties": {
                                                   "type": "number"
@@ -26046,13 +26050,11 @@
                                                 "type": "string"
                                               }
                                             },
-                                            "required": [
-                                              "entrypoint",
-                                              "name",
-                                              "root"
-                                            ],
                                             "type": "object",
-                                            "description": "Set when this build produces the named daemon."
+                                            "description": "Set when this build produces the named daemon.",
+                                            "required": [
+                                              "name"
+                                            ]
                                           },
                                           "debug": {
                                             "type": "boolean",
@@ -26711,6 +26713,10 @@
                                               "entrypoint": {
                                                 "type": "string"
                                               },
+                                              "image": {
+                                                "type": "string",
+                                                "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                              },
                                               "instances": {
                                                 "additionalProperties": {
                                                   "type": "number"
@@ -26830,13 +26836,11 @@
                                                 "type": "string"
                                               }
                                             },
-                                            "required": [
-                                              "entrypoint",
-                                              "name",
-                                              "root"
-                                            ],
                                             "type": "object",
-                                            "description": "Set when this build produces the named daemon."
+                                            "description": "Set when this build produces the named daemon.",
+                                            "required": [
+                                              "name"
+                                            ]
                                           },
                                           "debug": {
                                             "type": "boolean",
@@ -27809,6 +27813,10 @@
                                   "ignoreCommand": {
                                     "type": "string"
                                   },
+                                  "image": {
+                                    "type": "string",
+                                    "description": "Prebuilt image the service runs instead of building one."
+                                  },
                                   "installCommand": {
                                     "type": "string"
                                   },
@@ -27817,6 +27825,33 @@
                                   },
                                   "outputDirectory": {
                                     "type": "string"
+                                  },
+                                  "proxy": {
+                                    "properties": {
+                                      "entrypoint": {
+                                        "type": "string",
+                                        "description": "A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`."
+                                      },
+                                      "matcher": {
+                                        "oneOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "items": {
+                                              "type": "string"
+                                            },
+                                            "type": "array",
+                                            "description": "Path matcher or matchers that select requests for the proxy."
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "entrypoint"
+                                    ],
+                                    "type": "object",
+                                    "description": "Routing Middleware for this service."
                                   },
                                   "redirects": {
                                     "items": {
@@ -30833,7 +30868,7 @@
                             "QUEUED",
                             "READY"
                           ],
-                          "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                          "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                           "example": "READY"
                         },
                         "readyStateReason": {
@@ -30846,7 +30881,7 @@
                             "ROLLING",
                             "STAGED"
                           ],
-                          "description": "Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic"
+                          "description": "The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production."
                         },
                         "regions": {
                           "items": {
@@ -31207,7 +31242,7 @@
                             "QUEUED",
                             "READY"
                           ],
-                          "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                          "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                           "example": "READY"
                         },
                         "target": {
@@ -34051,7 +34086,7 @@
                             "QUEUED",
                             "READY"
                           ],
-                          "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                          "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                           "example": "READY"
                         },
                         "readyStateReason": {
@@ -34064,7 +34099,7 @@
                             "ROLLING",
                             "STAGED"
                           ],
-                          "description": "Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic"
+                          "description": "The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production."
                         },
                         "regions": {
                           "items": {
@@ -35007,6 +35042,10 @@
                                               "entrypoint": {
                                                 "type": "string"
                                               },
+                                              "image": {
+                                                "type": "string",
+                                                "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                              },
                                               "instances": {
                                                 "additionalProperties": {
                                                   "type": "number"
@@ -35126,13 +35165,11 @@
                                                 "type": "string"
                                               }
                                             },
-                                            "required": [
-                                              "entrypoint",
-                                              "name",
-                                              "root"
-                                            ],
                                             "type": "object",
-                                            "description": "Set when this build produces the named daemon."
+                                            "description": "Set when this build produces the named daemon.",
+                                            "required": [
+                                              "name"
+                                            ]
                                           },
                                           "debug": {
                                             "type": "boolean",
@@ -35791,6 +35828,10 @@
                                               "entrypoint": {
                                                 "type": "string"
                                               },
+                                              "image": {
+                                                "type": "string",
+                                                "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                              },
                                               "instances": {
                                                 "additionalProperties": {
                                                   "type": "number"
@@ -35910,13 +35951,11 @@
                                                 "type": "string"
                                               }
                                             },
-                                            "required": [
-                                              "entrypoint",
-                                              "name",
-                                              "root"
-                                            ],
                                             "type": "object",
-                                            "description": "Set when this build produces the named daemon."
+                                            "description": "Set when this build produces the named daemon.",
+                                            "required": [
+                                              "name"
+                                            ]
                                           },
                                           "debug": {
                                             "type": "boolean",
@@ -36889,6 +36928,10 @@
                                   "ignoreCommand": {
                                     "type": "string"
                                   },
+                                  "image": {
+                                    "type": "string",
+                                    "description": "Prebuilt image the service runs instead of building one."
+                                  },
                                   "installCommand": {
                                     "type": "string"
                                   },
@@ -36897,6 +36940,33 @@
                                   },
                                   "outputDirectory": {
                                     "type": "string"
+                                  },
+                                  "proxy": {
+                                    "properties": {
+                                      "entrypoint": {
+                                        "type": "string",
+                                        "description": "A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`."
+                                      },
+                                      "matcher": {
+                                        "oneOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "items": {
+                                              "type": "string"
+                                            },
+                                            "type": "array",
+                                            "description": "Path matcher or matchers that select requests for the proxy."
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "entrypoint"
+                                    ],
+                                    "type": "object",
+                                    "description": "Routing Middleware for this service."
                                   },
                                   "redirects": {
                                     "items": {
@@ -42112,7 +42182,7 @@
                         "QUEUED",
                         "READY"
                       ],
-                      "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                      "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                       "example": "READY"
                     },
                     "readyStateReason": {
@@ -42125,7 +42195,7 @@
                         "ROLLING",
                         "STAGED"
                       ],
-                      "description": "Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic"
+                      "description": "The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production."
                     },
                     "regions": {
                       "items": {
@@ -43068,6 +43138,10 @@
                                           "entrypoint": {
                                             "type": "string"
                                           },
+                                          "image": {
+                                            "type": "string",
+                                            "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                          },
                                           "instances": {
                                             "additionalProperties": {
                                               "type": "number"
@@ -43187,13 +43261,11 @@
                                             "type": "string"
                                           }
                                         },
-                                        "required": [
-                                          "entrypoint",
-                                          "name",
-                                          "root"
-                                        ],
                                         "type": "object",
-                                        "description": "Set when this build produces the named daemon."
+                                        "description": "Set when this build produces the named daemon.",
+                                        "required": [
+                                          "name"
+                                        ]
                                       },
                                       "debug": {
                                         "type": "boolean",
@@ -43852,6 +43924,10 @@
                                           "entrypoint": {
                                             "type": "string"
                                           },
+                                          "image": {
+                                            "type": "string",
+                                            "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                          },
                                           "instances": {
                                             "additionalProperties": {
                                               "type": "number"
@@ -43971,13 +44047,11 @@
                                             "type": "string"
                                           }
                                         },
-                                        "required": [
-                                          "entrypoint",
-                                          "name",
-                                          "root"
-                                        ],
                                         "type": "object",
-                                        "description": "Set when this build produces the named daemon."
+                                        "description": "Set when this build produces the named daemon.",
+                                        "required": [
+                                          "name"
+                                        ]
                                       },
                                       "debug": {
                                         "type": "boolean",
@@ -44950,6 +45024,10 @@
                               "ignoreCommand": {
                                 "type": "string"
                               },
+                              "image": {
+                                "type": "string",
+                                "description": "Prebuilt image the service runs instead of building one."
+                              },
                               "installCommand": {
                                 "type": "string"
                               },
@@ -44958,6 +45036,33 @@
                               },
                               "outputDirectory": {
                                 "type": "string"
+                              },
+                              "proxy": {
+                                "properties": {
+                                  "entrypoint": {
+                                    "type": "string",
+                                    "description": "A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`."
+                                  },
+                                  "matcher": {
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "items": {
+                                          "type": "string"
+                                        },
+                                        "type": "array",
+                                        "description": "Path matcher or matchers that select requests for the proxy."
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "entrypoint"
+                                ],
+                                "type": "object",
+                                "description": "Routing Middleware for this service."
                               },
                               "redirects": {
                                 "items": {
@@ -100403,7 +100508,56 @@
                   "properties": {
                     "organizations": {
                       "items": {
-                        "$ref": "#/components/schemas/Organization"
+                        "properties": {
+                          "avatar": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "The organization's display name. Optional: organizations created before the name attribute existed have no stored value. New orgs always get one (provided or slug-derived) via the service layer."
+                          },
+                          "organizationId": {
+                            "type": "string"
+                          },
+                          "requiresAuthentication": {
+                            "type": "boolean",
+                            "enum": [
+                              false,
+                              true
+                            ],
+                            "description": "Whether the user must sign in again, for example with SSO, to access the organization. Present when listing organizations."
+                          },
+                          "slug": {
+                            "type": "string"
+                          },
+                          "teamCount": {
+                            "type": "number"
+                          },
+                          "teamId": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          },
+                          "userRole": {
+                            "type": "string",
+                            "description": "The authenticated user's role in the organization. Present on read endpoints when the user holds an organization role."
+                          }
+                        },
+                        "required": [
+                          "avatar",
+                          "createdAt",
+                          "organizationId",
+                          "slug",
+                          "teamCount",
+                          "teamId",
+                          "updatedAt"
+                        ],
+                        "type": "object"
                       },
                       "type": "array"
                     }
@@ -100426,6 +100580,9 @@
             "description": "You do not have permission to access this resource."
           },
           "410": {
+            "description": ""
+          },
+          "500": {
             "description": ""
           }
         },
@@ -133635,7 +133792,7 @@
                     "type": "array"
                   },
                   "framework": {
-                    "description": "The framework that is being used for this project. When `null` is used no framework is selected",
+                    "description": "The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \\\"Other\\\" preset and Vercel does not detect the framework.",
                     "enum": [
                       null,
                       "container",
@@ -150814,7 +150971,7 @@
                     "type": "boolean"
                   },
                   "framework": {
-                    "description": "The framework that is being used for this project. When `null` is used no framework is selected",
+                    "description": "The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \\\"Other\\\" preset and Vercel does not detect the framework.",
                     "enum": [
                       null,
                       "container",
@@ -178773,7 +178930,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -178866,7 +179023,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -179357,7 +179514,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -179450,7 +179607,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -179952,7 +180109,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -180045,7 +180202,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -180545,7 +180702,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -180638,7 +180795,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -181058,6 +181215,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "500": {
             "description": ""
           }
         },
@@ -189991,7 +190151,7 @@
     },
     "/v10/projects/{projectId}/promote/{deploymentId}": {
       "post": {
-        "description": "Allows users to promote a deployment to production. Note: This does NOT rebuild the deployment. If you need that, then call create-deployments endpoint.",
+        "description": "Promotes a deployment to production without a rebuild. This endpoint promotes only deployments with `target: \"production\"`. If the deployment has a different `target` (such as a preview deployment where `target` is `null`), the API returns `422` (`unprocessable_entity`). To deploy a preview to production, send `POST /v13/deployments` with `name`, `target: \"production\"`, and the preview ID as `deploymentId`. That request builds the deployment again with your production environment.",
         "operationId": "requestPromote",
         "security": [
           {
@@ -221249,6 +221409,9 @@
           "404": {
             "description": ""
           },
+          "409": {
+            "description": ""
+          },
           "410": {
             "description": ""
           },
@@ -234889,6 +235052,15 @@
                         {
                           "items": {
                             "properties": {
+                              "botCategory": {
+                                "type": "string"
+                              },
+                              "botName": {
+                                "type": "string"
+                              },
+                              "botStatus": {
+                                "type": "string"
+                              },
                               "browserName": {
                                 "type": "string"
                               },
@@ -234964,6 +235136,15 @@
                         {
                           "items": {
                             "properties": {
+                              "botCategory": {
+                                "type": "string"
+                              },
+                              "botName": {
+                                "type": "string"
+                              },
+                              "botStatus": {
+                                "type": "string"
+                              },
                               "browserName": {
                                 "type": "string"
                               },
@@ -235026,6 +235207,9 @@
                               }
                             },
                             "required": [
+                              "botCategory",
+                              "botName",
+                              "botStatus",
                               "browserName",
                               "country",
                               "deviceType",
@@ -235313,6 +235497,15 @@
                         {
                           "items": {
                             "properties": {
+                              "botCategory": {
+                                "type": "string"
+                              },
+                              "botName": {
+                                "type": "string"
+                              },
+                              "botStatus": {
+                                "type": "string"
+                              },
                               "browserName": {
                                 "type": "string"
                               },
@@ -235394,6 +235587,15 @@
                         {
                           "items": {
                             "properties": {
+                              "botCategory": {
+                                "type": "string"
+                              },
+                              "botName": {
+                                "type": "string"
+                              },
+                              "botStatus": {
+                                "type": "string"
+                              },
                               "browserName": {
                                 "type": "string"
                               },
@@ -235462,6 +235664,9 @@
                               }
                             },
                             "required": [
+                              "botCategory",
+                              "botName",
+                              "botStatus",
                               "browserName",
                               "country",
                               "deviceType",
@@ -235754,6 +235959,15 @@
                       "oneOf": [
                         {
                           "properties": {
+                            "botCategory": {
+                              "type": "string"
+                            },
+                            "botName": {
+                              "type": "string"
+                            },
+                            "botStatus": {
+                              "type": "string"
+                            },
                             "browserName": {
                               "type": "string"
                             },
@@ -235816,6 +236030,9 @@
                             }
                           },
                           "required": [
+                            "botCategory",
+                            "botName",
+                            "botStatus",
                             "browserName",
                             "country",
                             "deviceType",
@@ -236019,6 +236236,15 @@
                       "oneOf": [
                         {
                           "properties": {
+                            "botCategory": {
+                              "type": "string"
+                            },
+                            "botName": {
+                              "type": "string"
+                            },
+                            "botStatus": {
+                              "type": "string"
+                            },
                             "browserName": {
                               "type": "string"
                             },
@@ -236087,6 +236313,9 @@
                             }
                           },
                           "required": [
+                            "botCategory",
+                            "botName",
+                            "botStatus",
                             "browserName",
                             "country",
                             "deviceType",
@@ -240274,7 +240503,7 @@
     },
     "/v7/deployments": {
       "get": {
-        "description": "List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`.",
+        "description": "List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-<key>=<value>` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `\"42\"`.",
         "operationId": "getDeployments",
         "security": [
           {
@@ -240995,7 +241224,9 @@
                               "INITIALIZING",
                               "QUEUED",
                               "READY"
-                            ]
+                            ],
+                            "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
+                            "example": "READY"
                           },
                           "readySubstate": {
                             "type": "string",
@@ -241004,7 +241235,7 @@
                               "ROLLING",
                               "STAGED"
                             ],
-                            "description": "Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic - PROMOTED: has seen production traffic"
+                            "description": "The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production."
                           },
                           "seatBlock": {
                             "properties": {
@@ -241318,19 +241549,19 @@
           },
           {
             "name": "branch",
-            "description": "Filter deployments based on the branch name",
+            "description": "Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`.",
             "in": "query",
             "schema": {
-              "description": "Filter deployments based on the branch name",
+              "description": "Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`.",
               "type": "string"
             }
           },
           {
             "name": "sha",
-            "description": "Filter deployments based on the SHA",
+            "description": "Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`.",
             "in": "query",
             "schema": {
-              "description": "Filter deployments based on the SHA",
+              "description": "Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`.",
               "type": "string"
             }
           },
@@ -260557,6 +260788,22 @@
                   "organizationId": {
                     "type": "string"
                   },
+                  "userId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "organizationId",
+                  "userId"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "organizationId": {
+                    "type": "string"
+                  },
                   "organizationSlug": {
                     "type": "string"
                   },
@@ -266239,6 +266486,140 @@
               },
               {
                 "properties": {
+                  "deliveryMode": {
+                    "type": "string",
+                    "enum": [
+                      "directed",
+                      "link"
+                    ]
+                  },
+                  "destinationAccountId": {
+                    "type": "string"
+                  },
+                  "destinationAccountName": {
+                    "type": "string"
+                  },
+                  "originAccountId": {
+                    "type": "string"
+                  },
+                  "originAccountName": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
+                  "requestedByUserId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "deliveryMode",
+                  "originAccountId",
+                  "originAccountName",
+                  "projectId",
+                  "projectName"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "deliveryMode": {
+                    "type": "string",
+                    "enum": [
+                      "directed",
+                      "link"
+                    ]
+                  },
+                  "destinationAccountId": {
+                    "type": "string"
+                  },
+                  "destinationAccountName": {
+                    "type": "string"
+                  },
+                  "originAccountId": {
+                    "type": "string"
+                  },
+                  "originAccountName": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
+                  "requestedByUserId": {
+                    "type": "string"
+                  },
+                  "expiresAt": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "deliveryMode",
+                  "expiresAt",
+                  "originAccountId",
+                  "originAccountName",
+                  "projectId",
+                  "projectName"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "deliveryMode": {
+                    "type": "string",
+                    "enum": [
+                      "directed",
+                      "link"
+                    ]
+                  },
+                  "destinationAccountId": {
+                    "type": "string"
+                  },
+                  "destinationAccountName": {
+                    "type": "string"
+                  },
+                  "originAccountId": {
+                    "type": "string"
+                  },
+                  "originAccountName": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
+                  "requestedByUserId": {
+                    "type": "string"
+                  },
+                  "actorType": {
+                    "type": "string",
+                    "enum": [
+                      "admin"
+                    ]
+                  }
+                },
+                "required": [
+                  "actorType",
+                  "deliveryMode",
+                  "originAccountId",
+                  "originAccountName",
+                  "projectId",
+                  "projectName"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "addedAddresses": {
                     "nullable": true,
                     "items": {
@@ -266520,6 +266901,13 @@
                       true
                     ]
                   },
+                  "attributeMappingOnly": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ],
+                    "description": "Only the attribute mapping changed; the IdP and its URLs are kept."
+                  },
                   "created": {
                     "type": "boolean",
                     "enum": [
@@ -266557,6 +266945,13 @@
                     "enum": [
                       true
                     ]
+                  },
+                  "attributeMappingOnly": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ],
+                    "description": "Only the attribute mapping changed; the IdP and its URLs are kept."
                   },
                   "certificateFingerprints": {
                     "items": {
@@ -273948,6 +274343,7 @@
               "admin-observability-disabled",
               "admin-plan-updated",
               "admin-preview-deployment-suffix-clear",
+              "admin-project-transfer-request-canceled",
               "admin-saml-idp-material-deleted",
               "admin-saml-idp-material-set",
               "admin-saml-sp-signing-key-created",
@@ -274355,6 +274751,7 @@
               "oidc-policy-deleted",
               "oidc-policy-updated",
               "oidc-policy-used-to-obtain-app-token",
+              "organization-admin-grant",
               "organization-admin-invite-revoked",
               "organization-admin-removed",
               "organization-avatar-update",
@@ -274540,6 +274937,11 @@
               "project-speed-insights-free-data-started",
               "project-sso-protection",
               "project-static-ips-updated",
+              "project-transfer-request-accepted",
+              "project-transfer-request-canceled",
+              "project-transfer-request-created",
+              "project-transfer-request-rejected",
+              "project-transfer-request-rejected-by-destination",
               "project-trusted-ips",
               "project-trusted-sources",
               "project-unpaused",
@@ -275037,6 +275439,7 @@
               "admin-observability-disabled",
               "admin-plan-updated",
               "admin-preview-deployment-suffix-clear",
+              "admin-project-transfer-request-canceled",
               "admin-saml-idp-material-deleted",
               "admin-saml-idp-material-set",
               "admin-saml-sp-signing-key-created",
@@ -275444,6 +275847,7 @@
               "oidc-policy-deleted",
               "oidc-policy-updated",
               "oidc-policy-used-to-obtain-app-token",
+              "organization-admin-grant",
               "organization-admin-invite-revoked",
               "organization-admin-removed",
               "organization-avatar-update",
@@ -275629,6 +276033,11 @@
               "project-speed-insights-free-data-started",
               "project-sso-protection",
               "project-static-ips-updated",
+              "project-transfer-request-accepted",
+              "project-transfer-request-canceled",
+              "project-transfer-request-created",
+              "project-transfer-request-rejected",
+              "project-transfer-request-rejected-by-destination",
               "project-trusted-ips",
               "project-trusted-sources",
               "project-unpaused",
@@ -275884,6 +276293,7 @@
                 "admin-observability-disabled",
                 "admin-plan-updated",
                 "admin-preview-deployment-suffix-clear",
+                "admin-project-transfer-request-canceled",
                 "admin-saml-idp-material-deleted",
                 "admin-saml-idp-material-set",
                 "admin-saml-sp-signing-key-created",
@@ -276291,6 +276701,7 @@
                 "oidc-policy-deleted",
                 "oidc-policy-updated",
                 "oidc-policy-used-to-obtain-app-token",
+                "organization-admin-grant",
                 "organization-admin-invite-revoked",
                 "organization-admin-removed",
                 "organization-avatar-update",
@@ -276476,6 +276887,11 @@
                 "project-speed-insights-free-data-started",
                 "project-sso-protection",
                 "project-static-ips-updated",
+                "project-transfer-request-accepted",
+                "project-transfer-request-canceled",
+                "project-transfer-request-created",
+                "project-transfer-request-rejected",
+                "project-transfer-request-rejected-by-destination",
                 "project-trusted-ips",
                 "project-trusted-sources",
                 "project-unpaused",
@@ -278269,6 +278685,14 @@
           },
           "organizationId": {
             "type": "string"
+          },
+          "requiresAuthentication": {
+            "type": "boolean",
+            "enum": [
+              false,
+              true
+            ],
+            "description": "Whether the user must sign in again, for example with SSO, to access the organization. Present when listing organizations."
           },
           "slug": {
             "type": "string"
