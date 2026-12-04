@@ -56017,6 +56017,9 @@
                                       "audit_log": {
                                         "type": "object"
                                       },
+                                      "cdn_request": {
+                                        "type": "object"
+                                      },
                                       "connect": {
                                         "type": "object"
                                       },
@@ -56600,6 +56603,9 @@
                                         "type": "object"
                                       },
                                       "audit_log": {
+                                        "type": "object"
+                                      },
+                                      "cdn_request": {
                                         "type": "object"
                                       },
                                       "connect": {
@@ -57505,6 +57511,9 @@
                             "audit_log": {
                               "type": "object"
                             },
+                            "cdn_request": {
+                              "type": "object"
+                            },
                             "connect": {
                               "type": "object"
                             },
@@ -58085,6 +58094,9 @@
                               "type": "object"
                             },
                             "audit_log": {
+                              "type": "object"
+                            },
+                            "cdn_request": {
                               "type": "object"
                             },
                             "connect": {
@@ -59217,6 +59229,9 @@
                                   "audit_log": {
                                     "type": "object"
                                   },
+                                  "cdn_request": {
+                                    "type": "object"
+                                  },
                                   "connect": {
                                     "type": "object"
                                   },
@@ -59800,6 +59815,9 @@
                                     "type": "object"
                                   },
                                   "audit_log": {
+                                    "type": "object"
+                                  },
+                                  "cdn_request": {
                                     "type": "object"
                                   },
                                   "connect": {
@@ -60606,6 +60624,9 @@
                         "audit_log": {
                           "type": "object"
                         },
+                        "cdn_request": {
+                          "type": "object"
+                        },
                         "connect": {
                           "type": "object"
                         },
@@ -61278,6 +61299,9 @@
                             "audit_log": {
                               "type": "object"
                             },
+                            "cdn_request": {
+                              "type": "object"
+                            },
                             "connect": {
                               "type": "object"
                             },
@@ -61858,6 +61882,9 @@
                               "type": "object"
                             },
                             "audit_log": {
+                              "type": "object"
+                            },
+                            "cdn_request": {
                               "type": "object"
                             },
                             "connect": {
@@ -63597,6 +63624,669 @@
             }
           }
         }
+      }
+    },
+    "/v1/drives/{driveName}/snapshots": {
+      "post": {
+        "description": "Creates a read-only snapshot of a drive. The snapshot name must be unique within the drive.",
+        "operationId": "createDriveSnapshot",
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ],
+        "summary": "Create a drive snapshot",
+        "tags": [
+          "drives"
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "snapshot": {
+                      "$ref": "#/components/schemas/DriveSnapshot"
+                    }
+                  },
+                  "required": [
+                    "snapshot"
+                  ],
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "One of the provided values in the request body is invalid.\nOne of the provided values in the request query is invalid."
+          },
+          "401": {
+            "description": "The request is not authorized."
+          },
+          "402": {
+            "description": "The account is missing a payment so payment method must be updated"
+          },
+          "403": {
+            "description": "You do not have permission to access this resource."
+          },
+          "404": {
+            "description": ""
+          },
+          "409": {
+            "description": ""
+          },
+          "410": {
+            "description": ""
+          },
+          "429": {
+            "description": ""
+          },
+          "500": {
+            "description": ""
+          }
+        },
+        "parameters": [
+          {
+            "name": "driveName",
+            "description": "Name of the source drive.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Name of the source drive.",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 64,
+              "example": "workspace"
+            }
+          },
+          {
+            "name": "projectId",
+            "description": "The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+              "example": "prj_abc123"
+            }
+          },
+          {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "description": "The Team slug to perform the request on behalf of.",
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Snapshot name, unique within the drive.",
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "maxLength": 64,
+                    "example": "backup"
+                  },
+                  "projectId": {
+                    "type": "string",
+                    "description": "The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+                    "example": "prj_abc123"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "description": "Retrieves a paginated list of snapshots from the given drive.",
+        "operationId": "listDriveSnapshots",
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ],
+        "summary": "List drive snapshots",
+        "tags": [
+          "drives"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "pagination": {
+                      "properties": {
+                        "count": {
+                          "type": "number"
+                        },
+                        "next": {
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "count",
+                        "next"
+                      ],
+                      "type": "object"
+                    },
+                    "snapshots": {
+                      "items": {
+                        "$ref": "#/components/schemas/DriveSnapshot"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "pagination",
+                    "snapshots"
+                  ],
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "One of the provided values in the request query is invalid."
+          },
+          "401": {
+            "description": "The request is not authorized."
+          },
+          "403": {
+            "description": "You do not have permission to access this resource."
+          },
+          "404": {
+            "description": ""
+          },
+          "410": {
+            "description": ""
+          },
+          "429": {
+            "description": ""
+          }
+        },
+        "parameters": [
+          {
+            "name": "driveName",
+            "description": "Name of the source drive.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Name of the source drive.",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 64,
+              "example": "workspace"
+            }
+          },
+          {
+            "name": "projectId",
+            "description": "The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+              "example": "prj_abc123"
+            }
+          },
+          {
+            "name": "limit",
+            "description": "Maximum number of snapshots to return in the response. Used for pagination.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Maximum number of snapshots to return in the response. Used for pagination.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "example": 20
+            }
+          },
+          {
+            "name": "cursor",
+            "description": "Opaque pagination cursor from a previous response.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Opaque pagination cursor from a previous response.",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "description": "Field to sort snapshots by.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Field to sort snapshots by.",
+              "type": "string",
+              "enum": [
+                "name",
+                "createdAt"
+              ],
+              "default": "name"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "description": "Sort direction for results.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Sort direction for results.",
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            }
+          },
+          {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "description": "The Team slug to perform the request on behalf of.",
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/drives/{driveName}/snapshots/{snapshotName}": {
+      "get": {
+        "description": "Retrieves a drive snapshot by its name.",
+        "operationId": "getDriveSnapshot",
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ],
+        "summary": "Get a drive snapshot",
+        "tags": [
+          "drives"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "snapshot": {
+                      "$ref": "#/components/schemas/DriveSnapshot"
+                    }
+                  },
+                  "required": [
+                    "snapshot"
+                  ],
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "One of the provided values in the request query is invalid."
+          },
+          "401": {
+            "description": "The request is not authorized."
+          },
+          "403": {
+            "description": "You do not have permission to access this resource."
+          },
+          "404": {
+            "description": ""
+          },
+          "410": {
+            "description": ""
+          },
+          "429": {
+            "description": ""
+          }
+        },
+        "parameters": [
+          {
+            "name": "driveName",
+            "description": "Name of the source drive.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Name of the source drive.",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 64,
+              "example": "workspace"
+            }
+          },
+          {
+            "name": "projectId",
+            "description": "The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+              "example": "prj_abc123"
+            }
+          },
+          {
+            "name": "snapshotName",
+            "description": "Snapshot name, unique within the drive.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Snapshot name, unique within the drive.",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 64,
+              "example": "backup"
+            }
+          },
+          {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "description": "The Team slug to perform the request on behalf of.",
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/drives/{name}/snapshots/{snapshotName}/fork": {
+      "post": {
+        "description": "Create a writable drive from a named snapshot of the source drive.",
+        "operationId": "forkDriveSnapshotV1",
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ],
+        "summary": "Fork a drive snapshot",
+        "tags": [
+          "drives"
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "drive": {
+                      "$ref": "#/components/schemas/Drive"
+                    }
+                  },
+                  "required": [
+                    "drive"
+                  ],
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "One of the provided values in the request body is invalid.\nOne of the provided values in the request query is invalid."
+          },
+          "401": {
+            "description": "The request is not authorized."
+          },
+          "402": {
+            "description": "The account is missing a payment so payment method must be updated"
+          },
+          "403": {
+            "description": "You do not have permission to access this resource."
+          },
+          "404": {
+            "description": ""
+          },
+          "409": {
+            "description": ""
+          },
+          "410": {
+            "description": ""
+          },
+          "429": {
+            "description": ""
+          },
+          "503": {
+            "description": ""
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "description": "Name of the source drive to fork.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 64,
+              "description": "Name of the source drive to fork.",
+              "example": "workspace"
+            }
+          },
+          {
+            "name": "projectId",
+            "description": "The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+              "example": "prj_abc123"
+            }
+          },
+          {
+            "name": "snapshotName",
+            "description": "Snapshot name, unique within the drive.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 64,
+              "description": "Snapshot name, unique within the drive.",
+              "example": "backup"
+            }
+          },
+          {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "description": "The Team slug to perform the request on behalf of.",
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "maxLength": 64,
+                    "description": "Name for the forked drive. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores).",
+                    "example": "workspace-fork"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/drives/{driveNameOrId}/snapshots/{snapshotNameOrId}": {
+      "delete": {
+        "description": "Deletes a drive snapshot by name or ID from a drive identified by name or ID.",
+        "operationId": "deleteDriveSnapshot",
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ],
+        "summary": "Delete a drive snapshot",
+        "tags": [
+          "drives"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "snapshot": {
+                      "$ref": "#/components/schemas/DriveSnapshot"
+                    }
+                  },
+                  "required": [
+                    "snapshot"
+                  ],
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "One of the provided values in the request query is invalid."
+          },
+          "401": {
+            "description": "The request is not authorized."
+          },
+          "403": {
+            "description": "You do not have permission to access this resource."
+          },
+          "404": {
+            "description": ""
+          },
+          "410": {
+            "description": ""
+          },
+          "429": {
+            "description": ""
+          }
+        },
+        "parameters": [
+          {
+            "name": "driveNameOrId",
+            "description": "The source drive name or ID.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The source drive name or ID.",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 64,
+              "example": "workspace"
+            }
+          },
+          {
+            "name": "projectId",
+            "description": "The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+              "example": "prj_abc123"
+            }
+          },
+          {
+            "name": "snapshotNameOrId",
+            "description": "The snapshot name or ID within the drive.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The snapshot name or ID within the drive.",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 64,
+              "example": "backup"
+            }
+          },
+          {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "description": "The Team slug to perform the request on behalf of.",
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          }
+        ]
       }
     },
     "/v1/edge-cache/invalidate-by-tags": {
@@ -82703,6 +83393,13 @@
                   "partial": {
                     "type": "boolean",
                     "description": "If true, will only overwrite the provided secrets instead of replacing all secrets."
+                  },
+                  "removeSecrets": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Names of secrets to remove from the resource. Requires `partial: true`. The listed secrets are removed and all other existing secrets are kept. A name cannot be in both `secrets` and `removeSecrets`."
                   }
                 },
                 "additionalProperties": false
@@ -102292,7 +102989,7 @@
         ]
       },
       "post": {
-        "description": "Create a new team under an organization, or add an existing team. `mode: \"create\"` creates a brand-new child team from `slug` + `name` — a platform child by default, or an enterprise child (billed on the organization root's flex subscription) when `billingPlan: \"enterprise\"` is supplied. `mode: \"link\"` links an existing team identified by `teamId` or `slug`. The request must state the child's billing profile in `billingPlan`: `enterprise` or `platform`. Both modes respond with the resulting organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.",
+        "description": "Create a new team under an organization, or add an existing team. In `mode: \"create\"`, pass `slug` and `name` to create a new child team. In `mode: \"create\"`, `billingPlan` is optional and defaults to `platform`. In `mode: \"link\"`, pass `teamId` or `slug` to add an existing team. In `mode: \"link\"`, `billingPlan` is required (`platform` or `enterprise`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.",
         "operationId": "addOrganizationTeam",
         "security": [
           {
@@ -102419,7 +103116,7 @@
                       "create",
                       "link"
                     ],
-                    "description": "Whether to create a new team under the organization (\\\"create\\\") or link an existing one (\\\"link\\\")."
+                    "description": "Whether to create a new team under the organization (\"create\") or link an existing one (\"link\")."
                   },
                   "teamId": {
                     "type": "string",
@@ -102438,7 +103135,9 @@
                     "enum": [
                       "enterprise",
                       "platform"
-                    ]
+                    ],
+                    "example": "platform",
+                    "description": "The billing plan for the child team. Required for `mode: \"link\"`. Optional for `mode: \"create\"` (defaults to `platform`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team."
                   }
                 }
               }
@@ -173491,7 +174190,7 @@
     },
     "/v10/projects/{idOrName}/domains": {
       "post": {
-        "description": "Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `400` status code.",
+        "description": "Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `409` status code.",
         "operationId": "addProjectDomain",
         "security": [
           {
@@ -174001,7 +174700,7 @@
             }
           },
           "400": {
-            "description": "One of the provided values in the request query is invalid.\nThere is an existing TXT record on the domain verifying it for another project\nThe domain does not have a TXT record that attempts to verify the project domain\nThe TXT record on the domain does not match the expected challenge for the project domain\nProject domain is not assigned to project"
+            "description": "One of the provided values in the request query is invalid.\ndomain_does_not_exist: The project domain was removed during the request.\ntxt_on_another_project: The TXT record for this project is valid, but the TXT record that verifies the domain for a different project is still in DNS.\nmissing_txt_record: No TXT record for this domain is on the _vercel subdomain of the apex domain.\ntxt_on_wrong_domain: The required TXT record is on the apex domain, not on the _vercel subdomain of the apex domain.\nincorrect_txt_record: A TXT record on the _vercel subdomain of the apex domain contains vc-domain-verify for this domain, but the full record is wrong for this project.\nexisting_project_domain: The domain is verified on a different project, and DNS has no valid TXT record for this project.\ninvalid_project: The domain belongs to a different project of this team, not to the project in the request."
           },
           "401": {
             "description": "The request is not authorized."
@@ -193817,6 +194516,12 @@
                           "maxLength": 64,
                           "pattern": "^[a-zA-Z0-9_-]+$"
                         },
+                        "snapshot": {
+                          "type": "string",
+                          "description": "Named snapshot from the drive to mount as read-only.",
+                          "maxLength": 64,
+                          "pattern": "^[a-zA-Z0-9_-]+$"
+                        },
                         "mode": {
                           "type": "string",
                           "description": "Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.",
@@ -195095,6 +195800,9 @@
           },
           "500": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -196153,6 +196861,12 @@
                         "drive": {
                           "type": "string",
                           "description": "Name of the drive to mount. The drive must already exist.",
+                          "maxLength": 64,
+                          "pattern": "^[a-zA-Z0-9_-]+$"
+                        },
+                        "snapshot": {
+                          "type": "string",
+                          "description": "Named snapshot from the drive to mount as read-only.",
                           "maxLength": 64,
                           "pattern": "^[a-zA-Z0-9_-]+$"
                         },
@@ -198939,6 +199653,12 @@
                           "maxLength": 64,
                           "pattern": "^[a-zA-Z0-9_-]+$"
                         },
+                        "snapshot": {
+                          "type": "string",
+                          "description": "Named snapshot from the drive to mount as read-only.",
+                          "maxLength": 64,
+                          "pattern": "^[a-zA-Z0-9_-]+$"
+                        },
                         "mode": {
                           "type": "string",
                           "description": "Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.",
@@ -199795,6 +200515,12 @@
                         "drive": {
                           "type": "string",
                           "description": "Name of the drive to mount. The drive must already exist.",
+                          "maxLength": 64,
+                          "pattern": "^[a-zA-Z0-9_-]+$"
+                        },
+                        "snapshot": {
+                          "type": "string",
+                          "description": "Named snapshot from the drive to mount as read-only.",
                           "maxLength": 64,
                           "pattern": "^[a-zA-Z0-9_-]+$"
                         },
@@ -200706,6 +201432,12 @@
                           "maxLength": 64,
                           "pattern": "^[a-zA-Z0-9_-]+$"
                         },
+                        "snapshot": {
+                          "type": "string",
+                          "description": "Named snapshot from the drive to mount as read-only.",
+                          "maxLength": 64,
+                          "pattern": "^[a-zA-Z0-9_-]+$"
+                        },
                         "mode": {
                           "type": "string",
                           "description": "Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.",
@@ -201569,6 +202301,12 @@
                         "drive": {
                           "type": "string",
                           "description": "Name of the drive to mount. The drive must already exist.",
+                          "maxLength": 64,
+                          "pattern": "^[a-zA-Z0-9_-]+$"
+                        },
+                        "snapshot": {
+                          "type": "string",
+                          "description": "Named snapshot from the drive to mount as read-only.",
                           "maxLength": 64,
                           "pattern": "^[a-zA-Z0-9_-]+$"
                         },
@@ -217025,7 +217763,8 @@
                   },
                   "projectId": {
                     "type": "string",
-                    "maxLength": 50
+                    "maxLength": 50,
+                    "description": "ID of a project to connect to the new store in the Production, Preview, and Development environments. This connection adds the Blob environment variables of the store to the project. To see the connection, call `GET /storage/stores/{id}` with the ID of the new store and read `projectsMetadata`."
                   }
                 }
               }
@@ -220984,6 +221723,12 @@
                                   "title"
                                 ],
                                 "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "aliases": {
+                              "items": {
+                                "type": "string"
                               },
                               "type": "array"
                             },
@@ -250535,6 +251280,65 @@
         "type": "object",
         "description": "This object contains information related to a Vercel Sandbox Drive."
       },
+      "DriveSnapshot": {
+        "properties": {
+          "createdAt": {
+            "type": "number",
+            "description": "The time when the drive snapshot was created, in milliseconds since the epoch.",
+            "example": 1750344501629
+          },
+          "driveId": {
+            "type": "string",
+            "description": "The ID of the drive that this snapshot was created from."
+          },
+          "driveName": {
+            "type": "string",
+            "description": "The name of the drive that this snapshot was created from."
+          },
+          "id": {
+            "type": "string",
+            "description": "The unique drive snapshot ID.",
+            "example": "drive_snap_abc123"
+          },
+          "maxSizeBytes": {
+            "type": "number",
+            "description": "The drive snapshot size in bytes.",
+            "example": 1099511627776
+          },
+          "name": {
+            "type": "string",
+            "description": "The unique drive snapshot name within the drive.",
+            "example": "backup"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "The project that owns the drive.",
+            "example": "prj_abc123"
+          },
+          "region": {
+            "type": "string",
+            "description": "The region where the drive snapshot is stored.",
+            "example": "iad1"
+          },
+          "sizeBytes": {
+            "type": "number",
+            "description": "The measured snapshot size in bytes."
+          }
+        },
+        "required": [
+          "createdAt",
+          "driveId",
+          "driveName",
+          "id",
+          "maxSizeBytes",
+          "name",
+          "projectId",
+          "region",
+          "sizeBytes"
+        ],
+        "type": "object",
+        "description": "This object contains information related to a Vercel Sandbox Drive Snapshot."
+      },
       "GlobalConfigItemValue": {
         "nullable": true,
         "oneOf": [
@@ -262264,6 +263068,43 @@
                   "key",
                   "requestKind",
                   "resourceId"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "configurationId": {
+                    "type": "string"
+                  },
+                  "integrationId": {
+                    "type": "string"
+                  },
+                  "integrationName": {
+                    "type": "string"
+                  },
+                  "integrationSlug": {
+                    "type": "string"
+                  },
+                  "resourceId": {
+                    "type": "string"
+                  },
+                  "resourceName": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "nullable": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "configurationId",
+                  "integrationId",
+                  "integrationName",
+                  "integrationSlug",
+                  "resourceId",
+                  "resourceName",
+                  "role"
                 ],
                 "type": "object",
                 "description": "The payload of the event, if requested."
@@ -274118,7 +274959,14 @@
                   "method": {
                     "type": "string",
                     "enum": [
+                      "apple",
+                      "bitbucket",
+                      "chatgpt",
+                      "claude",
                       "email-otp",
+                      "github",
+                      "gitlab",
+                      "google",
                       "recovery-code",
                       "totp",
                       "webauthn"
@@ -274905,6 +275753,41 @@
                           true
                         ]
                       },
+                      "emailRecipients": {
+                        "items": {
+                          "oneOf": [
+                            {
+                              "properties": {
+                                "maskedEmail": {
+                                  "type": "string"
+                                },
+                                "userId": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "userId"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "properties": {
+                                "maskedEmail": {
+                                  "type": "string"
+                                },
+                                "userId": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "maskedEmail"
+                              ],
+                              "type": "object"
+                            }
+                          ]
+                        },
+                        "type": "array"
+                      },
                       "inApp": {
                         "type": "boolean",
                         "enum": [
@@ -274999,6 +275882,41 @@
                         "enum": [
                           true
                         ]
+                      },
+                      "emailRecipients": {
+                        "items": {
+                          "oneOf": [
+                            {
+                              "properties": {
+                                "maskedEmail": {
+                                  "type": "string"
+                                },
+                                "userId": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "userId"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "properties": {
+                                "maskedEmail": {
+                                  "type": "string"
+                                },
+                                "userId": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "maskedEmail"
+                              ],
+                              "type": "object"
+                            }
+                          ]
+                        },
+                        "type": "array"
                       },
                       "inApp": {
                         "type": "boolean",
@@ -277457,6 +278375,7 @@
               "integration-previous-secret-revoked",
               "integration-resource-redis-command-executed",
               "integration-resource-sql-query-executed",
+              "integration-resource-token-minted",
               "integration-scope-changed",
               "integration-secret-rotated",
               "invoice-modified",
@@ -278567,6 +279486,7 @@
               "integration-previous-secret-revoked",
               "integration-resource-redis-command-executed",
               "integration-resource-sql-query-executed",
+              "integration-resource-token-minted",
               "integration-scope-changed",
               "integration-secret-rotated",
               "invoice-modified",
@@ -279435,6 +280355,7 @@
                 "integration-previous-secret-revoked",
                 "integration-resource-redis-command-executed",
                 "integration-resource-sql-query-executed",
+                "integration-resource-token-minted",
                 "integration-scope-changed",
                 "integration-secret-rotated",
                 "invoice-modified",
