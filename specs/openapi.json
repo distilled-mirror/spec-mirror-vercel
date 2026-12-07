@@ -221927,6 +221927,13 @@
                                         true
                                       ]
                                     },
+                                    "multipleConnectedAccounts": {
+                                      "type": "boolean",
+                                      "enum": [
+                                        false,
+                                        true
+                                      ]
+                                    },
                                     "nativeImportResource": {
                                       "type": "boolean",
                                       "enum": [
