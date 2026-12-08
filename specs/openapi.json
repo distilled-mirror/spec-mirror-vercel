@@ -19463,6 +19463,9 @@
           },
           "500": {
             "description": ""
+          },
+          "504": {
+            "description": ""
           }
         },
         "parameters": [
@@ -89622,6 +89625,29 @@
                             },
                             "type": "array"
                           },
+                          "rotationPolicy": {
+                            "properties": {
+                              "activationDelayHours": {
+                                "type": "number"
+                              },
+                              "intervalHours": {
+                                "type": "number"
+                              },
+                              "nextRotationAt": {
+                                "type": "string"
+                              },
+                              "revokePreviousAfterHours": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "activationDelayHours",
+                              "intervalHours",
+                              "nextRotationAt",
+                              "revokePreviousAfterHours"
+                            ],
+                            "type": "object"
+                          },
                           "signingKeys": {
                             "items": {
                               "properties": {
@@ -90003,6 +90029,29 @@
                         ]
                       },
                       "type": "array"
+                    },
+                    "rotationPolicy": {
+                      "properties": {
+                        "activationDelayHours": {
+                          "type": "number"
+                        },
+                        "intervalHours": {
+                          "type": "number"
+                        },
+                        "nextRotationAt": {
+                          "type": "string"
+                        },
+                        "revokePreviousAfterHours": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "activationDelayHours",
+                        "intervalHours",
+                        "nextRotationAt",
+                        "revokePreviousAfterHours"
+                      ],
+                      "type": "object"
                     },
                     "signingKeys": {
                       "items": {
@@ -90900,6 +90949,29 @@
                       },
                       "type": "array"
                     },
+                    "rotationPolicy": {
+                      "properties": {
+                        "activationDelayHours": {
+                          "type": "number"
+                        },
+                        "intervalHours": {
+                          "type": "number"
+                        },
+                        "nextRotationAt": {
+                          "type": "string"
+                        },
+                        "revokePreviousAfterHours": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "activationDelayHours",
+                        "intervalHours",
+                        "nextRotationAt",
+                        "revokePreviousAfterHours"
+                      ],
+                      "type": "object"
+                    },
                     "signingKeys": {
                       "items": {
                         "properties": {
@@ -91260,6 +91332,29 @@
                       },
                       "type": "array"
                     },
+                    "rotationPolicy": {
+                      "properties": {
+                        "activationDelayHours": {
+                          "type": "number"
+                        },
+                        "intervalHours": {
+                          "type": "number"
+                        },
+                        "nextRotationAt": {
+                          "type": "string"
+                        },
+                        "revokePreviousAfterHours": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "activationDelayHours",
+                        "intervalHours",
+                        "nextRotationAt",
+                        "revokePreviousAfterHours"
+                      ],
+                      "type": "object"
+                    },
                     "signingKeys": {
                       "items": {
                         "properties": {
@@ -91605,6 +91700,29 @@
                       },
                       "type": "array"
                     },
+                    "rotationPolicy": {
+                      "properties": {
+                        "activationDelayHours": {
+                          "type": "number"
+                        },
+                        "intervalHours": {
+                          "type": "number"
+                        },
+                        "nextRotationAt": {
+                          "type": "string"
+                        },
+                        "revokePreviousAfterHours": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "activationDelayHours",
+                        "intervalHours",
+                        "nextRotationAt",
+                        "revokePreviousAfterHours"
+                      ],
+                      "type": "object"
+                    },
                     "signingKeys": {
                       "items": {
                         "properties": {
@@ -91736,6 +91854,9 @@
             "description": "You do not have permission to access this resource."
           },
           "404": {
+            "description": ""
+          },
+          "409": {
             "description": ""
           },
           "410": {
@@ -94276,6 +94397,7 @@
                                   "high-peak-disk",
                                   "high-peak-memory",
                                   "long-build-duration",
+                                  "low-utilization",
                                   "oom-failure",
                                   "short-build-duration",
                                   "sustained-high-cpu"
@@ -94882,473 +95004,6 @@
                               true,
                               null
                             ]
-                          },
-                          "env": {
-                            "items": {
-                              "properties": {
-                                "comment": {
-                                  "type": "string"
-                                },
-                                "configurationId": {
-                                  "nullable": true,
-                                  "type": "string"
-                                },
-                                "contentHint": {
-                                  "nullable": true,
-                                  "oneOf": [
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "redis-url"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "redis-rest-api-url"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "redis-rest-api-token"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "redis-rest-api-read-only-token"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "blob-read-write-token"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "blob-store-id"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "blob-webhook-public-key"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "postgres-url"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "postgres-url-non-pooling"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "postgres-prisma-url"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "postgres-user"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "postgres-host"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "postgres-password"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "postgres-database"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "postgres-url-no-ssl"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "integrationConfigurationId": {
-                                          "type": "string"
-                                        },
-                                        "integrationId": {
-                                          "type": "string"
-                                        },
-                                        "integrationProductId": {
-                                          "type": "string"
-                                        },
-                                        "storeId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "integration-store-secret"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "integrationConfigurationId",
-                                        "integrationId",
-                                        "integrationProductId",
-                                        "storeId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    {
-                                      "properties": {
-                                        "projectId": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "flags-connection-string"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "projectId",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    }
-                                  ]
-                                },
-                                "createdAt": {
-                                  "type": "number"
-                                },
-                                "createdBy": {
-                                  "nullable": true,
-                                  "type": "string"
-                                },
-                                "customEnvironmentIds": {
-                                  "items": {
-                                    "type": "string"
-                                  },
-                                  "type": "array"
-                                },
-                                "decrypted": {
-                                  "type": "boolean",
-                                  "enum": [
-                                    false,
-                                    true
-                                  ]
-                                },
-                                "edgeConfigId": {
-                                  "nullable": true,
-                                  "type": "string"
-                                },
-                                "edgeConfigTokenId": {
-                                  "nullable": true,
-                                  "type": "string"
-                                },
-                                "gitBranch": {
-                                  "type": "string"
-                                },
-                                "id": {
-                                  "type": "string"
-                                },
-                                "internalContentHint": {
-                                  "nullable": true,
-                                  "properties": {
-                                    "encryptedValue": {
-                                      "type": "string",
-                                      "description": "Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda."
-                                    },
-                                    "type": {
-                                      "type": "string",
-                                      "enum": [
-                                        "flags-secret"
-                                      ]
-                                    }
-                                  },
-                                  "required": [
-                                    "encryptedValue",
-                                    "type"
-                                  ],
-                                  "type": "object",
-                                  "description": "Similar to `contentHints`, but should not be exposed to the user."
-                                },
-                                "key": {
-                                  "type": "string"
-                                },
-                                "legacyValue": {
-                                  "type": "string",
-                                  "description": "Legacy now-encryption ciphertext, present after migration swaps value/vsmValue"
-                                },
-                                "sunsetSecretId": {
-                                  "type": "string",
-                                  "description": "This is used to identify variables that have been migrated from type secret to sensitive."
-                                },
-                                "target": {
-                                  "oneOf": [
-                                    {
-                                      "items": {
-                                        "type": "string",
-                                        "enum": [
-                                          "development",
-                                          "development",
-                                          "preview",
-                                          "preview",
-                                          "production"
-                                        ]
-                                      },
-                                      "type": "array"
-                                    },
-                                    {
-                                      "type": "string",
-                                      "enum": [
-                                        "development",
-                                        "development",
-                                        "preview",
-                                        "preview",
-                                        "production"
-                                      ]
-                                    }
-                                  ]
-                                },
-                                "type": {
-                                  "type": "string",
-                                  "enum": [
-                                    "encrypted",
-                                    "plain",
-                                    "secret",
-                                    "sensitive",
-                                    "system"
-                                  ]
-                                },
-                                "updatedAt": {
-                                  "type": "number"
-                                },
-                                "updatedBy": {
-                                  "nullable": true,
-                                  "type": "string"
-                                },
-                                "value": {
-                                  "type": "string"
-                                },
-                                "visibility": {
-                                  "type": "string",
-                                  "enum": [
-                                    "config",
-                                    "secret"
-                                  ],
-                                  "description": "User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior."
-                                },
-                                "vsmValue": {
-                                  "type": "string"
-                                }
-                              },
-                              "required": [
-                                "key",
-                                "type",
-                                "value"
-                              ],
-                              "type": "object"
-                            },
-                            "type": "array"
                           },
                           "expiration": {
                             "oneOf": [
@@ -99451,6 +99106,33 @@
                                 },
                                 {
                                   "properties": {
+                                    "appId": {
+                                      "type": "string"
+                                    },
+                                    "createdAt": {
+                                      "type": "number"
+                                    },
+                                    "createdBy": {
+                                      "type": "string"
+                                    },
+                                    "scope": {
+                                      "type": "string",
+                                      "enum": [
+                                        "app-automation-bypass"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "appId",
+                                    "createdAt",
+                                    "createdBy",
+                                    "scope"
+                                  ],
+                                  "type": "object",
+                                  "description": "A bypass a first-party Vercel App holds for itself, when it acts as itself rather than for a user. Vercel Apps have no installation to key the bypass to, as integrations do, so the app is the owner."
+                                },
+                                {
+                                  "properties": {
                                     "createdAt": {
                                       "type": "number"
                                     },
@@ -99519,6 +99201,7 @@
                                   "high-peak-disk",
                                   "high-peak-memory",
                                   "long-build-duration",
+                                  "low-utilization",
                                   "oom-failure",
                                   "short-build-duration",
                                   "sustained-high-cpu"
@@ -112643,6 +112326,7 @@
                                   "high-peak-disk",
                                   "high-peak-memory",
                                   "long-build-duration",
+                                  "low-utilization",
                                   "oom-failure",
                                   "short-build-duration",
                                   "sustained-high-cpu"
@@ -117295,6 +116979,7 @@
                                       "high-peak-disk",
                                       "high-peak-memory",
                                       "long-build-duration",
+                                      "low-utilization",
                                       "oom-failure",
                                       "short-build-duration",
                                       "sustained-high-cpu"
@@ -120284,6 +119969,7 @@
                                       "high-peak-disk",
                                       "high-peak-memory",
                                       "long-build-duration",
+                                      "low-utilization",
                                       "oom-failure",
                                       "short-build-duration",
                                       "sustained-high-cpu"
@@ -125459,6 +125145,33 @@
                                     },
                                     {
                                       "properties": {
+                                        "appId": {
+                                          "type": "string"
+                                        },
+                                        "createdAt": {
+                                          "type": "number"
+                                        },
+                                        "createdBy": {
+                                          "type": "string"
+                                        },
+                                        "scope": {
+                                          "type": "string",
+                                          "enum": [
+                                            "app-automation-bypass"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "appId",
+                                        "createdAt",
+                                        "createdBy",
+                                        "scope"
+                                      ],
+                                      "type": "object",
+                                      "description": "A bypass a first-party Vercel App holds for itself, when it acts as itself rather than for a user. Vercel Apps have no installation to key the bypass to, as integrations do, so the app is the owner."
+                                    },
+                                    {
+                                      "properties": {
                                         "createdAt": {
                                           "type": "number"
                                         },
@@ -125527,6 +125240,7 @@
                                       "high-peak-disk",
                                       "high-peak-memory",
                                       "long-build-duration",
+                                      "low-utilization",
                                       "oom-failure",
                                       "short-build-duration",
                                       "sustained-high-cpu"
@@ -129077,6 +128791,7 @@
                             "high-peak-disk",
                             "high-peak-memory",
                             "long-build-duration",
+                            "low-utilization",
                             "oom-failure",
                             "short-build-duration",
                             "sustained-high-cpu"
@@ -134252,6 +133967,33 @@
                           },
                           {
                             "properties": {
+                              "appId": {
+                                "type": "string"
+                              },
+                              "createdAt": {
+                                "type": "number"
+                              },
+                              "createdBy": {
+                                "type": "string"
+                              },
+                              "scope": {
+                                "type": "string",
+                                "enum": [
+                                  "app-automation-bypass"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "appId",
+                              "createdAt",
+                              "createdBy",
+                              "scope"
+                            ],
+                            "type": "object",
+                            "description": "A bypass a first-party Vercel App holds for itself, when it acts as itself rather than for a user. Vercel Apps have no installation to key the bypass to, as integrations do, so the app is the owner."
+                          },
+                          {
+                            "properties": {
                               "createdAt": {
                                 "type": "number"
                               },
@@ -134320,6 +134062,7 @@
                             "high-peak-disk",
                             "high-peak-memory",
                             "long-build-duration",
+                            "low-utilization",
                             "oom-failure",
                             "short-build-duration",
                             "sustained-high-cpu"
@@ -136794,6 +136537,7 @@
                           "high-peak-disk",
                           "long-build-duration",
                           "short-build-duration",
+                          "low-utilization",
                           "enterprise-floor"
                         ]
                       },
@@ -138146,6 +137890,7 @@
                             "high-peak-disk",
                             "high-peak-memory",
                             "long-build-duration",
+                            "low-utilization",
                             "oom-failure",
                             "short-build-duration",
                             "sustained-high-cpu"
@@ -143352,6 +143097,33 @@
                           },
                           {
                             "properties": {
+                              "appId": {
+                                "type": "string"
+                              },
+                              "createdAt": {
+                                "type": "number"
+                              },
+                              "createdBy": {
+                                "type": "string"
+                              },
+                              "scope": {
+                                "type": "string",
+                                "enum": [
+                                  "app-automation-bypass"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "appId",
+                              "createdAt",
+                              "createdBy",
+                              "scope"
+                            ],
+                            "type": "object",
+                            "description": "A bypass a first-party Vercel App holds for itself, when it acts as itself rather than for a user. Vercel Apps have no installation to key the bypass to, as integrations do, so the app is the owner."
+                          },
+                          {
+                            "properties": {
                               "createdAt": {
                                 "type": "number"
                               },
@@ -143420,6 +143192,7 @@
                             "high-peak-disk",
                             "high-peak-memory",
                             "long-build-duration",
+                            "low-utilization",
                             "oom-failure",
                             "short-build-duration",
                             "sustained-high-cpu"
@@ -146543,6 +146316,7 @@
                             "high-peak-disk",
                             "high-peak-memory",
                             "long-build-duration",
+                            "low-utilization",
                             "oom-failure",
                             "short-build-duration",
                             "sustained-high-cpu"
@@ -151709,6 +151483,33 @@
                           },
                           {
                             "properties": {
+                              "appId": {
+                                "type": "string"
+                              },
+                              "createdAt": {
+                                "type": "number"
+                              },
+                              "createdBy": {
+                                "type": "string"
+                              },
+                              "scope": {
+                                "type": "string",
+                                "enum": [
+                                  "app-automation-bypass"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "appId",
+                              "createdAt",
+                              "createdBy",
+                              "scope"
+                            ],
+                            "type": "object",
+                            "description": "A bypass a first-party Vercel App holds for itself, when it acts as itself rather than for a user. Vercel Apps have no installation to key the bypass to, as integrations do, so the app is the owner."
+                          },
+                          {
+                            "properties": {
                               "createdAt": {
                                 "type": "number"
                               },
@@ -151777,6 +151578,7 @@
                             "high-peak-disk",
                             "high-peak-memory",
                             "long-build-duration",
+                            "low-utilization",
                             "oom-failure",
                             "short-build-duration",
                             "sustained-high-cpu"
@@ -154071,6 +153873,7 @@
                           "high-peak-disk",
                           "long-build-duration",
                           "short-build-duration",
+                          "low-utilization",
                           "enterprise-floor"
                         ]
                       },
@@ -156260,6 +156063,7 @@
                             "high-peak-disk",
                             "high-peak-memory",
                             "long-build-duration",
+                            "low-utilization",
                             "oom-failure",
                             "short-build-duration",
                             "sustained-high-cpu"
@@ -161435,6 +161239,33 @@
                           },
                           {
                             "properties": {
+                              "appId": {
+                                "type": "string"
+                              },
+                              "createdAt": {
+                                "type": "number"
+                              },
+                              "createdBy": {
+                                "type": "string"
+                              },
+                              "scope": {
+                                "type": "string",
+                                "enum": [
+                                  "app-automation-bypass"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "appId",
+                              "createdAt",
+                              "createdBy",
+                              "scope"
+                            ],
+                            "type": "object",
+                            "description": "A bypass a first-party Vercel App holds for itself, when it acts as itself rather than for a user. Vercel Apps have no installation to key the bypass to, as integrations do, so the app is the owner."
+                          },
+                          {
+                            "properties": {
                               "createdAt": {
                                 "type": "number"
                               },
@@ -161503,6 +161334,7 @@
                             "high-peak-disk",
                             "high-peak-memory",
                             "long-build-duration",
+                            "low-utilization",
                             "oom-failure",
                             "short-build-duration",
                             "sustained-high-cpu"
@@ -164620,6 +164452,7 @@
                             "high-peak-disk",
                             "high-peak-memory",
                             "long-build-duration",
+                            "low-utilization",
                             "oom-failure",
                             "short-build-duration",
                             "sustained-high-cpu"
@@ -169795,6 +169628,33 @@
                           },
                           {
                             "properties": {
+                              "appId": {
+                                "type": "string"
+                              },
+                              "createdAt": {
+                                "type": "number"
+                              },
+                              "createdBy": {
+                                "type": "string"
+                              },
+                              "scope": {
+                                "type": "string",
+                                "enum": [
+                                  "app-automation-bypass"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "appId",
+                              "createdAt",
+                              "createdBy",
+                              "scope"
+                            ],
+                            "type": "object",
+                            "description": "A bypass a first-party Vercel App holds for itself, when it acts as itself rather than for a user. Vercel Apps have no installation to key the bypass to, as integrations do, so the app is the owner."
+                          },
+                          {
+                            "properties": {
                               "createdAt": {
                                 "type": "number"
                               },
@@ -169863,6 +169723,7 @@
                             "high-peak-disk",
                             "high-peak-memory",
                             "long-build-duration",
+                            "low-utilization",
                             "oom-failure",
                             "short-build-duration",
                             "sustained-high-cpu"
@@ -184626,6 +184487,33 @@
                           },
                           {
                             "properties": {
+                              "appId": {
+                                "type": "string"
+                              },
+                              "createdAt": {
+                                "type": "number"
+                              },
+                              "createdBy": {
+                                "type": "string"
+                              },
+                              "scope": {
+                                "type": "string",
+                                "enum": [
+                                  "app-automation-bypass"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "appId",
+                              "createdAt",
+                              "createdBy",
+                              "scope"
+                            ],
+                            "type": "object",
+                            "description": "A bypass a first-party Vercel App holds for itself, when it acts as itself rather than for a user. Vercel Apps have no installation to key the bypass to, as integrations do, so the app is the owner."
+                          },
+                          {
+                            "properties": {
                               "createdAt": {
                                 "type": "number"
                               },
@@ -186045,6 +185933,7 @@
                             "high-peak-disk",
                             "high-peak-memory",
                             "long-build-duration",
+                            "low-utilization",
                             "oom-failure",
                             "short-build-duration",
                             "sustained-high-cpu"
@@ -191220,6 +191109,33 @@
                           },
                           {
                             "properties": {
+                              "appId": {
+                                "type": "string"
+                              },
+                              "createdAt": {
+                                "type": "number"
+                              },
+                              "createdBy": {
+                                "type": "string"
+                              },
+                              "scope": {
+                                "type": "string",
+                                "enum": [
+                                  "app-automation-bypass"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "appId",
+                              "createdAt",
+                              "createdBy",
+                              "scope"
+                            ],
+                            "type": "object",
+                            "description": "A bypass a first-party Vercel App holds for itself, when it acts as itself rather than for a user. Vercel Apps have no installation to key the bypass to, as integrations do, so the app is the owner."
+                          },
+                          {
+                            "properties": {
                               "createdAt": {
                                 "type": "number"
                               },
@@ -191288,6 +191204,7 @@
                             "high-peak-disk",
                             "high-peak-memory",
                             "long-build-duration",
+                            "low-utilization",
                             "oom-failure",
                             "short-build-duration",
                             "sustained-high-cpu"
@@ -224968,7 +224885,7 @@
     },
     "/v1/teams": {
       "post": {
-        "description": "Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally the Team name.",
+        "description": "Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally the Team name. To create a team in an organization, use `POST /v1/organizations/{organizationId}/teams`.",
         "operationId": "createTeam",
         "security": [
           {
@@ -263748,6 +263665,7 @@
                       "high-peak-disk",
                       "high-peak-memory",
                       "long-build-duration",
+                      "low-utilization",
                       "oom-failure",
                       "plan-change",
                       "project-transfer",
@@ -265563,6 +265481,38 @@
                   "invocationId",
                   "organizationId",
                   "pullRequestNumber",
+                  "repository"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "attempt": {
+                    "type": "number"
+                  },
+                  "invocationId": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "cancel",
+                      "stop"
+                    ]
+                  },
+                  "organizationId": {
+                    "type": "string"
+                  },
+                  "repository": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "attempt",
+                  "invocationId",
+                  "mode",
+                  "organizationId",
                   "repository"
                 ],
                 "type": "object",
@@ -279443,6 +279393,7 @@
               "vercel-ci-repository-settings-updated",
               "vercel-ci-resumed",
               "vercel-ci-run-approved",
+              "vercel-ci-run-canceled",
               "vercel-ci-task-analysis-created",
               "vercel-toolbar",
               "vpc-peering-connection-accepted",
@@ -280559,6 +280510,7 @@
               "vercel-ci-repository-settings-updated",
               "vercel-ci-resumed",
               "vercel-ci-run-approved",
+              "vercel-ci-run-canceled",
               "vercel-ci-task-analysis-created",
               "vercel-toolbar",
               "vpc-peering-connection-accepted",
@@ -281433,6 +281385,7 @@
                 "vercel-ci-repository-settings-updated",
                 "vercel-ci-resumed",
                 "vercel-ci-run-approved",
+                "vercel-ci-run-canceled",
                 "vercel-ci-task-analysis-created",
                 "vercel-toolbar",
                 "vpc-peering-connection-accepted",
@@ -284715,7 +284668,10 @@
                   "high",
                   "low",
                   "medium",
+                  "medium_no_billing_history",
                   "medium_plus",
+                  "medium_under_50g",
+                  "medium_under_5_percent",
                   "metered_opt_in"
                 ]
               },
@@ -286031,6 +285987,10 @@
                     },
                     "sudo": {
                       "properties": {
+                        "email": {
+                          "type": "string",
+                          "description": "The address an `email-otp` sudo code was sent to."
+                        },
                         "expiresAt": {
                           "type": "number"
                         },
