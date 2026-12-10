@@ -1400,6 +1400,7 @@
                           "AiGatewayTranscriptsViewer",
                           "AiGatewayUser",
                           "ConnectorManager",
+                          "ConnectorProjectDeveloper",
                           "CreateProject",
                           "EnvVariableManager",
                           "EnvironmentManager",
@@ -20371,6 +20372,9 @@
           "501": {
             "description": ""
           },
+          "503": {
+            "description": ""
+          },
           "504": {
             "description": ""
           }
@@ -24684,109 +24688,6 @@
                               "excludeFiles": {
                                 "type": "string"
                               },
-                              "experimentalTriggers": {
-                                "items": {
-                                  "oneOf": [
-                                    {
-                                      "properties": {
-                                        "consumer": {
-                                          "type": "string",
-                                          "description": "Name of the consumer group for this trigger (REQUIRED)"
-                                        },
-                                        "initialDelaySeconds": {
-                                          "type": "number",
-                                          "description": "Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "maxConcurrency": {
-                                          "type": "number",
-                                          "description": "Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "maxDeliveries": {
-                                          "type": "number",
-                                          "description": "Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "retryAfterSeconds": {
-                                          "type": "number",
-                                          "description": "Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "topic": {
-                                          "type": "string",
-                                          "description": "Name of the queue topic to consume from (REQUIRED)"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "queue/v1beta"
-                                          ],
-                                          "description": "Event type - must be \"queue/v1beta\" (REQUIRED)"
-                                        }
-                                      },
-                                      "required": [
-                                        "consumer",
-                                        "topic",
-                                        "type"
-                                      ],
-                                      "type": "object",
-                                      "description": "Deprecated alias of `triggers`."
-                                    },
-                                    {
-                                      "properties": {
-                                        "initialDelaySeconds": {
-                                          "type": "number",
-                                          "description": "Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "maxConcurrency": {
-                                          "type": "number",
-                                          "description": "Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "maxDeliveries": {
-                                          "type": "number",
-                                          "description": "Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "retryAfterSeconds": {
-                                          "type": "number",
-                                          "description": "Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "topic": {
-                                          "type": "string",
-                                          "description": "Name of the queue topic to consume from (REQUIRED)"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "queue/v2beta"
-                                          ],
-                                          "description": "Event type - must be \"queue/v2beta\" (REQUIRED)"
-                                        }
-                                      },
-                                      "required": [
-                                        "topic",
-                                        "type"
-                                      ],
-                                      "type": "object",
-                                      "description": "Deprecated alias of `triggers`."
-                                    },
-                                    {
-                                      "properties": {
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "schedule/v1beta"
-                                          ],
-                                          "description": "Event type - must be \"schedule/v1beta\" (REQUIRED)"
-                                        }
-                                      },
-                                      "required": [
-                                        "type"
-                                      ],
-                                      "type": "object",
-                                      "description": "Deprecated alias of `triggers`."
-                                    }
-                                  ]
-                                },
-                                "type": "array",
-                                "description": "Deprecated alias of `triggers`."
-                              },
                               "functionFailoverRegions": {
                                 "items": {
                                   "type": "string"
@@ -24928,6 +24829,105 @@
                                             "schedule/v1beta"
                                           ],
                                           "description": "Event type - must be \"schedule/v1beta\" (REQUIRED)"
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
+                                "type": "array"
+                              },
+                              "experimentalTriggers": {
+                                "items": {
+                                  "oneOf": [
+                                    {
+                                      "properties": {
+                                        "consumer": {
+                                          "type": "string"
+                                        },
+                                        "initialDelaySeconds": {
+                                          "type": "number"
+                                        },
+                                        "maxConcurrency": {
+                                          "type": "number"
+                                        },
+                                        "maxDeliveries": {
+                                          "type": "number"
+                                        },
+                                        "retryAfterSeconds": {
+                                          "type": "number"
+                                        },
+                                        "topic": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "queue/v1beta"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "consumer",
+                                        "topic",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "initialDelaySeconds": {
+                                          "type": "number"
+                                        },
+                                        "maxConcurrency": {
+                                          "type": "number"
+                                        },
+                                        "maxDeliveries": {
+                                          "type": "number"
+                                        },
+                                        "retryAfterSeconds": {
+                                          "type": "number"
+                                        },
+                                        "topic": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "queue/v2beta"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "topic",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "schedule/v1beta"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "queue/v1"
+                                          ]
                                         }
                                       },
                                       "required": [
@@ -34484,109 +34484,6 @@
                               "excludeFiles": {
                                 "type": "string"
                               },
-                              "experimentalTriggers": {
-                                "items": {
-                                  "oneOf": [
-                                    {
-                                      "properties": {
-                                        "consumer": {
-                                          "type": "string",
-                                          "description": "Name of the consumer group for this trigger (REQUIRED)"
-                                        },
-                                        "initialDelaySeconds": {
-                                          "type": "number",
-                                          "description": "Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "maxConcurrency": {
-                                          "type": "number",
-                                          "description": "Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "maxDeliveries": {
-                                          "type": "number",
-                                          "description": "Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "retryAfterSeconds": {
-                                          "type": "number",
-                                          "description": "Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "topic": {
-                                          "type": "string",
-                                          "description": "Name of the queue topic to consume from (REQUIRED)"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "queue/v1beta"
-                                          ],
-                                          "description": "Event type - must be \"queue/v1beta\" (REQUIRED)"
-                                        }
-                                      },
-                                      "required": [
-                                        "consumer",
-                                        "topic",
-                                        "type"
-                                      ],
-                                      "type": "object",
-                                      "description": "Deprecated alias of `triggers`."
-                                    },
-                                    {
-                                      "properties": {
-                                        "initialDelaySeconds": {
-                                          "type": "number",
-                                          "description": "Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "maxConcurrency": {
-                                          "type": "number",
-                                          "description": "Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "maxDeliveries": {
-                                          "type": "number",
-                                          "description": "Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "retryAfterSeconds": {
-                                          "type": "number",
-                                          "description": "Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration."
-                                        },
-                                        "topic": {
-                                          "type": "string",
-                                          "description": "Name of the queue topic to consume from (REQUIRED)"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "queue/v2beta"
-                                          ],
-                                          "description": "Event type - must be \"queue/v2beta\" (REQUIRED)"
-                                        }
-                                      },
-                                      "required": [
-                                        "topic",
-                                        "type"
-                                      ],
-                                      "type": "object",
-                                      "description": "Deprecated alias of `triggers`."
-                                    },
-                                    {
-                                      "properties": {
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "schedule/v1beta"
-                                          ],
-                                          "description": "Event type - must be \"schedule/v1beta\" (REQUIRED)"
-                                        }
-                                      },
-                                      "required": [
-                                        "type"
-                                      ],
-                                      "type": "object",
-                                      "description": "Deprecated alias of `triggers`."
-                                    }
-                                  ]
-                                },
-                                "type": "array",
-                                "description": "Deprecated alias of `triggers`."
-                              },
                               "functionFailoverRegions": {
                                 "items": {
                                   "type": "string"
@@ -34728,6 +34625,105 @@
                                             "schedule/v1beta"
                                           ],
                                           "description": "Event type - must be \"schedule/v1beta\" (REQUIRED)"
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
+                                "type": "array"
+                              },
+                              "experimentalTriggers": {
+                                "items": {
+                                  "oneOf": [
+                                    {
+                                      "properties": {
+                                        "consumer": {
+                                          "type": "string"
+                                        },
+                                        "initialDelaySeconds": {
+                                          "type": "number"
+                                        },
+                                        "maxConcurrency": {
+                                          "type": "number"
+                                        },
+                                        "maxDeliveries": {
+                                          "type": "number"
+                                        },
+                                        "retryAfterSeconds": {
+                                          "type": "number"
+                                        },
+                                        "topic": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "queue/v1beta"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "consumer",
+                                        "topic",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "initialDelaySeconds": {
+                                          "type": "number"
+                                        },
+                                        "maxConcurrency": {
+                                          "type": "number"
+                                        },
+                                        "maxDeliveries": {
+                                          "type": "number"
+                                        },
+                                        "retryAfterSeconds": {
+                                          "type": "number"
+                                        },
+                                        "topic": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "queue/v2beta"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "topic",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "schedule/v1beta"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "queue/v1"
+                                          ]
                                         }
                                       },
                                       "required": [
@@ -43210,109 +43206,6 @@
                           "excludeFiles": {
                             "type": "string"
                           },
-                          "experimentalTriggers": {
-                            "items": {
-                              "oneOf": [
-                                {
-                                  "properties": {
-                                    "consumer": {
-                                      "type": "string",
-                                      "description": "Name of the consumer group for this trigger (REQUIRED)"
-                                    },
-                                    "initialDelaySeconds": {
-                                      "type": "number",
-                                      "description": "Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration."
-                                    },
-                                    "maxConcurrency": {
-                                      "type": "number",
-                                      "description": "Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
-                                    },
-                                    "maxDeliveries": {
-                                      "type": "number",
-                                      "description": "Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
-                                    },
-                                    "retryAfterSeconds": {
-                                      "type": "number",
-                                      "description": "Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration."
-                                    },
-                                    "topic": {
-                                      "type": "string",
-                                      "description": "Name of the queue topic to consume from (REQUIRED)"
-                                    },
-                                    "type": {
-                                      "type": "string",
-                                      "enum": [
-                                        "queue/v1beta"
-                                      ],
-                                      "description": "Event type - must be \"queue/v1beta\" (REQUIRED)"
-                                    }
-                                  },
-                                  "required": [
-                                    "consumer",
-                                    "topic",
-                                    "type"
-                                  ],
-                                  "type": "object",
-                                  "description": "Deprecated alias of `triggers`."
-                                },
-                                {
-                                  "properties": {
-                                    "initialDelaySeconds": {
-                                      "type": "number",
-                                      "description": "Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration."
-                                    },
-                                    "maxConcurrency": {
-                                      "type": "number",
-                                      "description": "Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
-                                    },
-                                    "maxDeliveries": {
-                                      "type": "number",
-                                      "description": "Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
-                                    },
-                                    "retryAfterSeconds": {
-                                      "type": "number",
-                                      "description": "Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration."
-                                    },
-                                    "topic": {
-                                      "type": "string",
-                                      "description": "Name of the queue topic to consume from (REQUIRED)"
-                                    },
-                                    "type": {
-                                      "type": "string",
-                                      "enum": [
-                                        "queue/v2beta"
-                                      ],
-                                      "description": "Event type - must be \"queue/v2beta\" (REQUIRED)"
-                                    }
-                                  },
-                                  "required": [
-                                    "topic",
-                                    "type"
-                                  ],
-                                  "type": "object",
-                                  "description": "Deprecated alias of `triggers`."
-                                },
-                                {
-                                  "properties": {
-                                    "type": {
-                                      "type": "string",
-                                      "enum": [
-                                        "schedule/v1beta"
-                                      ],
-                                      "description": "Event type - must be \"schedule/v1beta\" (REQUIRED)"
-                                    }
-                                  },
-                                  "required": [
-                                    "type"
-                                  ],
-                                  "type": "object",
-                                  "description": "Deprecated alias of `triggers`."
-                                }
-                              ]
-                            },
-                            "type": "array",
-                            "description": "Deprecated alias of `triggers`."
-                          },
                           "functionFailoverRegions": {
                             "items": {
                               "type": "string"
@@ -43454,6 +43347,105 @@
                                         "schedule/v1beta"
                                       ],
                                       "description": "Event type - must be \"schedule/v1beta\" (REQUIRED)"
+                                    }
+                                  },
+                                  "required": [
+                                    "type"
+                                  ],
+                                  "type": "object"
+                                }
+                              ]
+                            },
+                            "type": "array"
+                          },
+                          "experimentalTriggers": {
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "properties": {
+                                    "consumer": {
+                                      "type": "string"
+                                    },
+                                    "initialDelaySeconds": {
+                                      "type": "number"
+                                    },
+                                    "maxConcurrency": {
+                                      "type": "number"
+                                    },
+                                    "maxDeliveries": {
+                                      "type": "number"
+                                    },
+                                    "retryAfterSeconds": {
+                                      "type": "number"
+                                    },
+                                    "topic": {
+                                      "type": "string"
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "queue/v1beta"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "consumer",
+                                    "topic",
+                                    "type"
+                                  ],
+                                  "type": "object"
+                                },
+                                {
+                                  "properties": {
+                                    "initialDelaySeconds": {
+                                      "type": "number"
+                                    },
+                                    "maxConcurrency": {
+                                      "type": "number"
+                                    },
+                                    "maxDeliveries": {
+                                      "type": "number"
+                                    },
+                                    "retryAfterSeconds": {
+                                      "type": "number"
+                                    },
+                                    "topic": {
+                                      "type": "string"
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "queue/v2beta"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "topic",
+                                    "type"
+                                  ],
+                                  "type": "object"
+                                },
+                                {
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "schedule/v1beta"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "type"
+                                  ],
+                                  "type": "object"
+                                },
+                                {
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "queue/v1"
+                                      ]
                                     }
                                   },
                                   "required": [
@@ -59567,7 +59559,7 @@
         ]
       },
       "post": {
-        "description": "Creates a configurable log drain. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)",
+        "description": "Creates a configurable log drain. This endpoint is deprecated. To create a drain, use `POST /v1/drains`. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)",
         "operationId": "createConfigurableLogDrain",
         "security": [
           {
@@ -59578,6 +59570,7 @@
         "tags": [
           "logDrains"
         ],
+        "deprecated": true,
         "responses": {
           "200": {
             "description": "",
@@ -104376,6 +104369,7 @@
                       },
                       "defaultRoute": {
                         "type": "string",
+                        "maxLength": 256,
                         "description": "The default route for the default app of the new microfrontend group"
                       }
                     }
@@ -104395,6 +104389,7 @@
                         },
                         "defaultRoute": {
                           "type": "string",
+                          "maxLength": 256,
                           "description": "The default route for the application in the new microfrontend group"
                         }
                       }
@@ -105317,6 +105312,16 @@
             "schema": {
               "type": "boolean",
               "description": "When true, includes each team's member count, including organization Directory Sync members. Counting Directory Sync members can add latency."
+            }
+          },
+          {
+            "name": "includeAuthenticationStatus",
+            "description": "When true, includes the requesting OrgAdmin's authentication status for each child team where it can be determined.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "When true, includes the requesting OrgAdmin's authentication status for each child team where it can be determined."
             }
           }
         ]
@@ -186773,7 +186778,7 @@
     },
     "/projects/transfer-request/{code}": {
       "put": {
-        "description": "Accept a project transfer request initated by another team. <br/> The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint.",
+        "description": "Accept a project transfer request initated by another team. <br/> The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint. <br/> Because the transfer is asynchronous, poll `GET /v9/projects/{idOrName}` in the destination team until `transferCompletedAt` has a value.",
         "operationId": "acceptProjectTransferRequest",
         "security": [
           {
@@ -186786,7 +186791,7 @@
         ],
         "responses": {
           "202": {
-            "description": "The project has been transferred successfully.",
+            "description": "The API accepted the request and started the transfer. The transfer continues after this response. The transfer is complete when `GET /v9/projects/{idOrName}` in the destination team returns a value for `transferCompletedAt`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -195787,6 +195792,7 @@
                   },
                   "defaultRoute": {
                     "type": "string",
+                    "maxLength": 256,
                     "example": "/home",
                     "description": "The default route used for screenshots and preview links for the project"
                   },
@@ -197024,6 +197030,20 @@
                         "additionalProperties": false
                       }
                     ]
+                  },
+                  "credentials": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "minProperties": 1,
+                    "description": "Managed credentials to provision for the sandbox.",
+                    "properties": {
+                      "npm": {
+                        "description": "The sandbox can install the team's private npm packages."
+                      },
+                      "aiGateway": {
+                        "description": "The sandbox can call AI Gateway models."
+                      }
+                    }
                   },
                   "projectId": {
                     "description": "The target project slug or ID in which the sandbox will be assigned to.",
@@ -199528,7 +199548,7 @@
         }
       },
       "delete": {
-        "description": "Deletes a sandbox by name. If sandboxes are currently running, they will be stopped first. This operation deletes all sandbox entities with the given name and the named sandbox metadata. When the config item is already missing, the returned sandbox uses stored metadata and defaults; config fields may be stale.",
+        "description": "Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.",
         "operationId": "deleteSandbox",
         "security": [
           {
@@ -199577,6 +199597,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "504": {
             "description": ""
           }
         },
@@ -203030,6 +203053,20 @@
                       }
                     ]
                   },
+                  "credentials": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "minProperties": 1,
+                    "description": "Managed credentials to provision for the sandbox.",
+                    "properties": {
+                      "npm": {
+                        "description": "The sandbox can install the team's private npm packages."
+                      },
+                      "aiGateway": {
+                        "description": "The sandbox can call AI Gateway models."
+                      }
+                    }
+                  },
                   "projectId": {
                     "description": "The target project slug or ID in which the sandbox will be assigned to.",
                     "example": "prj_abc123",
@@ -204815,6 +204852,20 @@
                         "additionalProperties": false
                       }
                     ]
+                  },
+                  "credentials": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "minProperties": 1,
+                    "description": "Managed credentials to provision for the sandbox.",
+                    "properties": {
+                      "npm": {
+                        "description": "The sandbox can install the team's private npm packages."
+                      },
+                      "aiGateway": {
+                        "description": "The sandbox can call AI Gateway models."
+                      }
+                    }
                   },
                   "projectId": {
                     "description": "The target project slug or ID in which the sandbox will be assigned to.",
@@ -225013,6 +225064,7 @@
                                 "AiGatewayTranscriptsViewer",
                                 "AiGatewayUser",
                                 "ConnectorManager",
+                                "ConnectorProjectDeveloper",
                                 "CreateProject",
                                 "EnvVariableManager",
                                 "EnvironmentManager",
@@ -226295,6 +226347,7 @@
                       "type": "string",
                       "enum": [
                         "ConnectorManager",
+                        "ConnectorProjectDeveloper",
                         "IntegrationManager",
                         "CreateProject",
                         "FullProductionDeployment",
@@ -232655,7 +232708,8 @@
                 "gitlab",
                 "bitbucket",
                 "vercel",
-                "cursor-origin"
+                "cursor-origin",
+                "entire"
               ],
               "description": "Repository provider (e.g., \\\"github\\\")."
             }
@@ -241609,6 +241663,7 @@
                           "ai-gateway.auto-reload.limit-reached",
                           "ai-gateway.balance-depleted",
                           "ai-gateway.budget.updated",
+                          "alert.action_triggered",
                           "alerts.triggered",
                           "botid.anomaly",
                           "budget.reached",
@@ -241917,7 +241972,6 @@
                     "items": {
                       "type": "string",
                       "enum": [
-                        "budget.reached",
                         "domain.created",
                         "domain.dns.records.changed",
                         "domain.transfer-in.started",
@@ -241956,6 +242010,7 @@
                         "function.archival-required",
                         "function.removal-required",
                         "alerts.triggered",
+                        "alert.action_triggered",
                         "integration-configuration.permission-upgraded",
                         "integration-configuration.removed",
                         "integration-configuration.scope-change-confirmed",
@@ -242040,7 +242095,6 @@
                         "comment.mentioned"
                       ],
                       "x-speakeasy-enums": {
-                        "budget.reached": "BudgetReached",
                         "domain.created": "DomainCreated",
                         "domain.dns.records.changed": "DomainDnsRecordsChanged",
                         "domain.transfer-in.started": "DomainTransferInStarted",
@@ -242172,6 +242226,7 @@
                                 "ai-gateway.auto-reload.limit-reached",
                                 "ai-gateway.balance-depleted",
                                 "ai-gateway.budget.updated",
+                                "alert.action_triggered",
                                 "alerts.triggered",
                                 "botid.anomaly",
                                 "budget.reached",
@@ -242541,6 +242596,7 @@
                                 "ai-gateway.auto-reload.limit-reached",
                                 "ai-gateway.balance-depleted",
                                 "ai-gateway.budget.updated",
+                                "alert.action_triggered",
                                 "alerts.triggered",
                                 "botid.anomaly",
                                 "budget.reached",
@@ -242874,6 +242930,7 @@
                           "ai-gateway.auto-reload.limit-reached",
                           "ai-gateway.balance-depleted",
                           "ai-gateway.budget.updated",
+                          "alert.action_triggered",
                           "alerts.triggered",
                           "botid.anomaly",
                           "budget.reached",
@@ -259434,6 +259491,9 @@
                               "owner": {
                                 "type": "string"
                               },
+                              "ownerId": {
+                                "type": "string"
+                              },
                               "ref": {
                                 "type": "string"
                               },
@@ -259589,6 +259649,128 @@
                           "repo",
                           "repoId",
                           "sha",
+                          "type"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "properties": {
+                          "createdAt": {
+                            "type": "number"
+                          },
+                          "customEnvId": {
+                            "nullable": true
+                          },
+                          "eventful": {
+                            "type": "boolean",
+                            "enum": [
+                              false,
+                              true
+                            ]
+                          },
+                          "gitComments": {
+                            "properties": {
+                              "onCommit": {
+                                "type": "boolean",
+                                "enum": [
+                                  false,
+                                  true
+                                ]
+                              },
+                              "onPullRequest": {
+                                "type": "boolean",
+                                "enum": [
+                                  false,
+                                  true
+                                ]
+                              }
+                            },
+                            "required": [
+                              "onCommit",
+                              "onPullRequest"
+                            ],
+                            "type": "object"
+                          },
+                          "headInfo": {
+                            "properties": {
+                              "owner": {
+                                "type": "string"
+                              },
+                              "ownerId": {
+                                "type": "string"
+                              },
+                              "ref": {
+                                "type": "string"
+                              },
+                              "repo": {
+                                "type": "string"
+                              },
+                              "repoId": {
+                                "type": "string"
+                              },
+                              "sha": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "owner",
+                              "ownerId",
+                              "ref",
+                              "repo",
+                              "repoId",
+                              "sha"
+                            ],
+                            "type": "object"
+                          },
+                          "installationId": {
+                            "type": "string",
+                            "description": "Entire plugin installation id (`ins_…`) used to resolve the credential."
+                          },
+                          "linkedProjectId": {
+                            "type": "string"
+                          },
+                          "owner": {
+                            "type": "string"
+                          },
+                          "ownerId": {
+                            "type": "string",
+                            "description": "Entire project id that owns the installation."
+                          },
+                          "prId": {
+                            "type": "number"
+                          },
+                          "projectId": {
+                            "nullable": true
+                          },
+                          "provider": {
+                            "type": "string",
+                            "enum": [
+                              "entire"
+                            ]
+                          },
+                          "repo": {
+                            "type": "string"
+                          },
+                          "repoId": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "entire-now-comment"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "headInfo",
+                          "installationId",
+                          "owner",
+                          "ownerId",
+                          "prId",
+                          "projectId",
+                          "provider",
+                          "repo",
+                          "repoId",
                           "type"
                         ],
                         "type": "object"
@@ -267448,6 +267630,7 @@
                                   "AiGatewayTranscriptsViewer",
                                   "AiGatewayUser",
                                   "ConnectorManager",
+                                  "ConnectorProjectDeveloper",
                                   "CreateProject",
                                   "EnvVariableManager",
                                   "EnvironmentManager",
@@ -267530,6 +267713,7 @@
                                   "AiGatewayTranscriptsViewer",
                                   "AiGatewayUser",
                                   "ConnectorManager",
+                                  "ConnectorProjectDeveloper",
                                   "CreateProject",
                                   "EnvVariableManager",
                                   "EnvironmentManager",
@@ -269928,6 +270112,33 @@
               },
               {
                 "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "custom",
+                      "vercel"
+                    ]
+                  },
+                  "previousKind": {
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "custom",
+                      "vercel",
+                      null
+                    ],
+                    "description": "`null` when there was no config before: a set-up, not a switch."
+                  }
+                },
+                "required": [
+                  "kind",
+                  "previousKind"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "endpointOrigin": {
                     "type": "string"
                   }
@@ -270021,6 +270232,38 @@
                 "required": [
                   "added",
                   "removed"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "actorName": {
+                    "type": "string"
+                  },
+                  "actorType": {
+                    "type": "string",
+                    "enum": [
+                      "admin"
+                    ],
+                    "description": "Set on AI Gateway console changes, whose principal is the system."
+                  },
+                  "locked": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "unlocked": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "locked",
+                  "unlocked"
                 ],
                 "type": "object",
                 "description": "The payload of the event, if requested."
@@ -275042,6 +275285,13 @@
                     },
                     "type": "array"
                   },
+                  "activatedFromPending": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ],
+                    "description": "The details went live from ones saved earlier and tested."
+                  },
                   "attributeMappingChanged": {
                     "type": "boolean",
                     "enum": [
@@ -275085,6 +275335,13 @@
               },
               {
                 "properties": {
+                  "activatedFromPending": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ],
+                    "description": "The details went live from ones saved earlier and tested."
+                  },
                   "attributeMappingChanged": {
                     "type": "boolean",
                     "enum": [
@@ -275132,6 +275389,44 @@
                   "certificateFingerprints",
                   "connectionId",
                   "created"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "connectionId": {
+                    "type": "string"
+                  },
+                  "certificateFingerprints": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "attributeMappingChanged": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  },
+                  "attributeMappingOnly": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  },
+                  "liveCertificateFingerprints": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "certificateFingerprints",
+                  "connectionId",
+                  "liveCertificateFingerprints"
                 ],
                 "type": "object",
                 "description": "The payload of the event, if requested."
@@ -275866,6 +276161,7 @@
                         "AiGatewayTranscriptsViewer",
                         "AiGatewayUser",
                         "ConnectorManager",
+                        "ConnectorProjectDeveloper",
                         "CreateProject",
                         "EnvVariableManager",
                         "EnvironmentManager",
@@ -275915,6 +276211,7 @@
                         "AiGatewayTranscriptsViewer",
                         "AiGatewayUser",
                         "ConnectorManager",
+                        "ConnectorProjectDeveloper",
                         "CreateProject",
                         "EnvVariableManager",
                         "EnvironmentManager",
@@ -277012,6 +277309,109 @@
               },
               {
                 "properties": {
+                  "activation": {
+                    "type": "string",
+                    "enum": [
+                      "automatic",
+                      "manual"
+                    ]
+                  },
+                  "integrationId": {
+                    "type": "string"
+                  },
+                  "integrationName": {
+                    "type": "string"
+                  },
+                  "integrationSlug": {
+                    "type": "string"
+                  },
+                  "revokePreviousAfterHours": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "activation",
+                  "integrationId",
+                  "integrationName",
+                  "integrationSlug"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "integrationId": {
+                    "type": "string"
+                  },
+                  "integrationName": {
+                    "type": "string"
+                  },
+                  "integrationSlug": {
+                    "type": "string"
+                  },
+                  "keyId": {
+                    "type": "string"
+                  },
+                  "revokePreviousAfterHours": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "integrationId",
+                  "integrationName",
+                  "integrationSlug",
+                  "keyId",
+                  "revokePreviousAfterHours"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "integrationId": {
+                    "type": "string"
+                  },
+                  "integrationName": {
+                    "type": "string"
+                  },
+                  "integrationSlug": {
+                    "type": "string"
+                  },
+                  "rotationPolicy": {
+                    "nullable": true,
+                    "properties": {
+                      "activationDelayHours": {
+                        "type": "number"
+                      },
+                      "intervalHours": {
+                        "type": "number"
+                      },
+                      "revokePreviousAfterHours": {
+                        "type": "number"
+                      },
+                      "startAt": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "activationDelayHours",
+                      "intervalHours",
+                      "revokePreviousAfterHours"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "integrationId",
+                  "integrationName",
+                  "integrationSlug",
+                  "rotationPolicy"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "integrationId": {
                     "type": "string"
                   },
@@ -277943,6 +278343,7 @@
                     "enum": [
                       "organization",
                       "product",
+                      "product_group",
                       "project",
                       "team"
                     ]
@@ -278043,6 +278444,7 @@
                             "enum": [
                               "organization",
                               "product",
+                              "product_group",
                               "project",
                               "team"
                             ],
@@ -278050,7 +278452,7 @@
                           },
                           "scopeId": {
                             "type": "string",
-                            "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
+                            "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`."
                           },
                           "teamId": {
                             "type": "string",
@@ -278153,6 +278555,7 @@
                         "enum": [
                           "organization",
                           "product",
+                          "product_group",
                           "project",
                           "team"
                         ],
@@ -278160,7 +278563,7 @@
                       },
                       "scopeId": {
                         "type": "string",
-                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
+                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`."
                       },
                       "teamId": {
                         "type": "string",
@@ -278264,6 +278667,7 @@
                         "enum": [
                           "organization",
                           "product",
+                          "product_group",
                           "project",
                           "team"
                         ],
@@ -278271,7 +278675,7 @@
                       },
                       "scopeId": {
                         "type": "string",
-                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
+                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`."
                       },
                       "teamId": {
                         "type": "string",
@@ -278372,6 +278776,7 @@
                         "enum": [
                           "organization",
                           "product",
+                          "product_group",
                           "project",
                           "team"
                         ],
@@ -278379,7 +278784,7 @@
                       },
                       "scopeId": {
                         "type": "string",
-                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
+                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`."
                       },
                       "teamId": {
                         "type": "string",
@@ -278460,6 +278865,7 @@
                         "enum": [
                           "organization",
                           "product",
+                          "product_group",
                           "project",
                           "team"
                         ],
@@ -278467,7 +278873,7 @@
                       },
                       "scopeId": {
                         "type": "string",
-                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
+                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`."
                       },
                       "teamId": {
                         "type": "string",
@@ -282000,6 +282406,7 @@
               "ai-gateway-inference-hooks-endpoint-updated",
               "ai-gateway-inference-hooks-headers-cleared",
               "ai-gateway-inference-hooks-headers-updated",
+              "ai-gateway-inference-hooks-option-changed",
               "ai-gateway-inference-hooks-previous-signing-secret-retired",
               "ai-gateway-inference-hooks-removed",
               "ai-gateway-inference-hooks-settings-updated",
@@ -282011,6 +282418,7 @@
               "ai-gateway-model-allowlist-models-updated",
               "ai-gateway-model-allowlist-toggled",
               "ai-gateway-model-catalog-alert-settings-updated",
+              "ai-gateway-policy-override-updated",
               "ai-gateway-private-model-created",
               "ai-gateway-private-model-deleted",
               "ai-gateway-private-model-updated",
@@ -282302,6 +282710,9 @@
               "integration-resource-redis-command-executed",
               "integration-resource-sql-query-executed",
               "integration-resource-token-minted",
+              "integration-resource-token-rotation-policy-updated",
+              "integration-resource-token-signing-key-activated",
+              "integration-resource-token-signing-key-rotated",
               "integration-scope-changed",
               "integration-secret-rotated",
               "invoice-modified",
@@ -282591,6 +283002,7 @@
               "saml-connection-created",
               "saml-connection-deleted",
               "saml-idp-material-deleted",
+              "saml-idp-material-pending-set",
               "saml-idp-material-set",
               "saml-idp-material-system-deleted",
               "saml-idp-material-system-set",
@@ -283127,6 +283539,7 @@
               "ai-gateway-inference-hooks-endpoint-updated",
               "ai-gateway-inference-hooks-headers-cleared",
               "ai-gateway-inference-hooks-headers-updated",
+              "ai-gateway-inference-hooks-option-changed",
               "ai-gateway-inference-hooks-previous-signing-secret-retired",
               "ai-gateway-inference-hooks-removed",
               "ai-gateway-inference-hooks-settings-updated",
@@ -283138,6 +283551,7 @@
               "ai-gateway-model-allowlist-models-updated",
               "ai-gateway-model-allowlist-toggled",
               "ai-gateway-model-catalog-alert-settings-updated",
+              "ai-gateway-policy-override-updated",
               "ai-gateway-private-model-created",
               "ai-gateway-private-model-deleted",
               "ai-gateway-private-model-updated",
@@ -283429,6 +283843,9 @@
               "integration-resource-redis-command-executed",
               "integration-resource-sql-query-executed",
               "integration-resource-token-minted",
+              "integration-resource-token-rotation-policy-updated",
+              "integration-resource-token-signing-key-activated",
+              "integration-resource-token-signing-key-rotated",
               "integration-scope-changed",
               "integration-secret-rotated",
               "invoice-modified",
@@ -283718,6 +284135,7 @@
               "saml-connection-created",
               "saml-connection-deleted",
               "saml-idp-material-deleted",
+              "saml-idp-material-pending-set",
               "saml-idp-material-set",
               "saml-idp-material-system-deleted",
               "saml-idp-material-system-set",
@@ -284012,6 +284430,7 @@
                 "ai-gateway-inference-hooks-endpoint-updated",
                 "ai-gateway-inference-hooks-headers-cleared",
                 "ai-gateway-inference-hooks-headers-updated",
+                "ai-gateway-inference-hooks-option-changed",
                 "ai-gateway-inference-hooks-previous-signing-secret-retired",
                 "ai-gateway-inference-hooks-removed",
                 "ai-gateway-inference-hooks-settings-updated",
@@ -284023,6 +284442,7 @@
                 "ai-gateway-model-allowlist-models-updated",
                 "ai-gateway-model-allowlist-toggled",
                 "ai-gateway-model-catalog-alert-settings-updated",
+                "ai-gateway-policy-override-updated",
                 "ai-gateway-private-model-created",
                 "ai-gateway-private-model-deleted",
                 "ai-gateway-private-model-updated",
@@ -284314,6 +284734,9 @@
                 "integration-resource-redis-command-executed",
                 "integration-resource-sql-query-executed",
                 "integration-resource-token-minted",
+                "integration-resource-token-rotation-policy-updated",
+                "integration-resource-token-signing-key-activated",
+                "integration-resource-token-signing-key-rotated",
                 "integration-scope-changed",
                 "integration-secret-rotated",
                 "invoice-modified",
@@ -284603,6 +285026,7 @@
                 "saml-connection-created",
                 "saml-connection-deleted",
                 "saml-idp-material-deleted",
+                "saml-idp-material-pending-set",
                 "saml-idp-material-set",
                 "saml-idp-material-system-deleted",
                 "saml-idp-material-system-set",
@@ -286464,6 +286888,75 @@
             "type": "string",
             "description": "The ID of the organization the team belongs to."
           },
+          "requiresAuthentication": {
+            "type": "boolean",
+            "enum": [
+              false,
+              true
+            ],
+            "description": "Whether the caller would need to authenticate again when opening this child team. Omitted unless requested by an OrgAdmin and the status is known."
+          },
+          "saml": {
+            "properties": {
+              "connection": {
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "description": "Current state of the connection, for example `active`."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "The Identity Provider type, for example `OktaSAML`."
+                  }
+                },
+                "required": [
+                  "state",
+                  "type"
+                ],
+                "type": "object",
+                "description": "The team's own Single Sign-On connection, if it has one."
+              },
+              "directory": {
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "description": "Current state of the directory, for example `active`."
+                  },
+                  "syncState": {
+                    "type": "string",
+                    "enum": [
+                      "ACTIVE",
+                      "SETUP"
+                    ],
+                    "description": "Whether Directory Sync events are processed. Absent for directories connected before this state existed, which behave as `ACTIVE`."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "The directory provider type, for example `okta scim v2.0`."
+                  }
+                },
+                "required": [
+                  "state",
+                  "type"
+                ],
+                "type": "object",
+                "description": "The team's own Directory Sync directory, if it has one."
+              },
+              "enforced": {
+                "type": "boolean",
+                "enum": [
+                  false,
+                  true
+                ],
+                "description": "Whether the team's own configuration requires members to sign in with SAML."
+              }
+            },
+            "required": [
+              "enforced"
+            ],
+            "type": "object",
+            "description": "The team's own SAML Single Sign-On configuration. Absent when the team has none. A team can keep its own configuration while `ssoMode` or `dsyncMode` is `organization`."
+          },
           "slug": {
             "type": "string",
             "description": "The Team's slug, unique across Vercel."
@@ -286667,6 +287160,29 @@
             "type": "number",
             "description": "The time when the named sandbox was created, in milliseconds since the epoch.",
             "example": 1750344501629
+          },
+          "credentials": {
+            "properties": {
+              "aiGateway": {
+                "type": "boolean",
+                "enum": [
+                  true
+                ],
+                "description": "The sandbox can call AI Gateway models."
+              },
+              "npm": {
+                "type": "boolean",
+                "enum": [
+                  true
+                ],
+                "description": "The sandbox can install the team's private npm packages."
+              }
+            },
+            "type": "object",
+            "description": "The Vercel managed credentials the sandbox has configured. Absent when it has none.",
+            "example": {
+              "npm": true
+            }
           },
           "currentSessionId": {
             "type": "string",
@@ -287532,6 +288048,7 @@
                 "AiGatewayTranscriptsViewer",
                 "AiGatewayUser",
                 "ConnectorManager",
+                "ConnectorProjectDeveloper",
                 "CreateProject",
                 "EnvVariableManager",
                 "EnvironmentManager",
@@ -287844,6 +288361,7 @@
                     "AiGatewayTranscriptsViewer",
                     "AiGatewayUser",
                     "ConnectorManager",
+                    "ConnectorProjectDeveloper",
                     "CreateProject",
                     "EnvVariableManager",
                     "EnvironmentManager",
@@ -288421,6 +288939,7 @@
                     "AiGatewayTranscriptsViewer",
                     "AiGatewayUser",
                     "ConnectorManager",
+                    "ConnectorProjectDeveloper",
                     "CreateProject",
                     "EnvVariableManager",
                     "EnvironmentManager",
@@ -288752,6 +289271,7 @@
                               "AiGatewayTranscriptsViewer",
                               "AiGatewayUser",
                               "ConnectorManager",
+                              "ConnectorProjectDeveloper",
                               "CreateProject",
                               "EnvVariableManager",
                               "EnvironmentManager",
@@ -289132,6 +289652,7 @@
                     "AiGatewayTranscriptsViewer",
                     "AiGatewayUser",
                     "ConnectorManager",
+                    "ConnectorProjectDeveloper",
                     "CreateProject",
                     "EnvVariableManager",
                     "EnvironmentManager",
