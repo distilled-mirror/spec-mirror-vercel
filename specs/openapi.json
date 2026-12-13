@@ -252288,6 +252288,7 @@
                       "enum": [
                         "high",
                         "low",
+                        "max",
                         "medium",
                         "minimal",
                         "none",
