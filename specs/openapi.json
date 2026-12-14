@@ -283025,6 +283025,26 @@
               },
               {
                 "properties": {
+                  "isDefault": {
+                    "type": "boolean",
+                    "enum": [
+                      false,
+                      true
+                    ]
+                  },
+                  "minimumSeverity": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "isDefault",
+                  "minimumSeverity"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "nextProjectCount": {
                     "nullable": true,
                     "type": "number"
@@ -286467,6 +286487,7 @@
               "alert-group-unacknowledged",
               "alert-group-unmuted",
               "alert-investigation-project-allowlist-updated",
+              "alert-investigation-severity-scope-updated",
               "alert-resolved",
               "alert-rule-created",
               "alert-rule-deleted",
@@ -287604,6 +287625,7 @@
               "alert-group-unacknowledged",
               "alert-group-unmuted",
               "alert-investigation-project-allowlist-updated",
+              "alert-investigation-severity-scope-updated",
               "alert-resolved",
               "alert-rule-created",
               "alert-rule-deleted",
@@ -288499,6 +288521,7 @@
                 "alert-group-unacknowledged",
                 "alert-group-unmuted",
                 "alert-investigation-project-allowlist-updated",
+                "alert-investigation-severity-scope-updated",
                 "alert-resolved",
                 "alert-rule-created",
                 "alert-rule-deleted",
