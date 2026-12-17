@@ -7479,7 +7479,7 @@
     },
     "/v1/billing/charges": {
       "get": {
-        "description": "Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. Each charge covers one day starting at midnight in America/Los_Angeles, so `ChargePeriodStart` is 08:00 UTC in winter and 07:00 UTC in summer. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. Days with no cost and no usage for a product are omitted. `ServiceCategory` is the closest FOCUS service category, and `x_ServiceCategory` is the Vercel product category. `BillingAccountId` and `BillingAccountName` are the account that is invoiced: the organization for a team in an organization with Enterprise teams, otherwise the team. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team. Requests are rate limited per team; the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` response headers report the current limit. Returns a 503 with a `Retry-After` header, in seconds, when billing data is temporarily unavailable. The error code is `billing_data_rate_limited` when the billing provider is rate limiting requests and `billing_data_unavailable` when it is unreachable or failing. Retry after the given delay.",
+        "description": "Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. Each charge covers one day starting at midnight in America/Los_Angeles, so `ChargePeriodStart` is 08:00 UTC in winter and 07:00 UTC in summer. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. Returns 200 with an empty body if a paid team or organization has no recorded charges in the requested range. If you expected charges, check the team (`teamId` or `slug`) or organization (`orgId`) you selected. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. Days with no cost and no usage for a product are omitted. `ServiceCategory` is the closest FOCUS service category, and `x_ServiceCategory` is the Vercel product category. `BillingAccountId` and `BillingAccountName` are the account that is invoiced: the organization for a team in an organization with Enterprise teams, otherwise the team. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team. Requests are rate limited per team; the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` response headers report the current limit. Returns a 503 with a `Retry-After` header, in seconds, when billing data is temporarily unavailable. The error code is `billing_data_rate_limited` when the billing provider is rate limiting requests and `billing_data_unavailable` when it is unreachable or failing. Retry after the given delay.",
         "operationId": "listBillingCharges",
         "security": [
           {
@@ -7492,7 +7492,7 @@
         ],
         "responses": {
           "200": {
-            "description": "One FOCUS charge per line, as JSONL.",
+            "description": "One FOCUS charge per line as JSONL, or an empty body if no charges match.",
             "content": {
               "application/jsonl": {
                 "schema": {
@@ -16380,7 +16380,7 @@
             "bearerToken": []
           }
         ],
-        "summary": "Creates a new Check",
+        "summary": "Deprecated: \n. Creates a new Check",
         "tags": [
           "checks"
         ],
@@ -16709,7 +16709,7 @@
             "bearerToken": []
           }
         ],
-        "summary": "Retrieve a list of all checks",
+        "summary": "Deprecated: \n. Retrieve a list of all checks",
         "tags": [
           "checks"
         ],
@@ -16992,7 +16992,7 @@
             "bearerToken": []
           }
         ],
-        "summary": "Get a single check",
+        "summary": "Deprecated: \n. Get a single check",
         "tags": [
           "checks"
         ],
@@ -17279,7 +17279,7 @@
             "bearerToken": []
           }
         ],
-        "summary": "Update a check",
+        "summary": "Deprecated: \n. Update a check",
         "tags": [
           "checks"
         ],
@@ -17773,7 +17773,7 @@
             "bearerToken": []
           }
         ],
-        "summary": "Rerequest a check",
+        "summary": "Deprecated: \n. Rerequest a check",
         "tags": [
           "checks"
         ],
@@ -56485,6 +56485,22 @@
                             {
                               "type": "object",
                               "required": [
+                                "code"
+                              ],
+                              "properties": {
+                                "code": {
+                                  "type": "string",
+                                  "enum": [
+                                    "retry-later"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "The order could not be processed right now. Wait a few seconds, then place the order again."
+                            },
+                            {
+                              "type": "object",
+                              "required": [
                                 "code",
                                 "details"
                               ],
@@ -72395,8 +72411,6 @@
                                       "type": "string",
                                       "enum": [
                                         "development",
-                                        "development",
-                                        "preview",
                                         "preview",
                                         "production"
                                       ]
@@ -72407,8 +72421,6 @@
                                     "type": "string",
                                     "enum": [
                                       "development",
-                                      "development",
-                                      "preview",
                                       "preview",
                                       "production"
                                     ]
@@ -72425,8 +72437,6 @@
                                       "type": "string",
                                       "enum": [
                                         "development",
-                                        "development",
-                                        "preview",
                                         "preview",
                                         "production"
                                       ]
@@ -73015,8 +73025,6 @@
                                       "type": "string",
                                       "enum": [
                                         "development",
-                                        "development",
-                                        "preview",
                                         "preview",
                                         "production"
                                       ]
@@ -73027,8 +73035,6 @@
                                     "type": "string",
                                     "enum": [
                                       "development",
-                                      "development",
-                                      "preview",
                                       "preview",
                                       "production"
                                     ]
@@ -73045,8 +73051,6 @@
                                       "type": "string",
                                       "enum": [
                                         "development",
-                                        "development",
-                                        "preview",
                                         "preview",
                                         "production"
                                       ]
@@ -73501,8 +73505,6 @@
                                       "type": "string",
                                       "enum": [
                                         "development",
-                                        "development",
-                                        "preview",
                                         "preview",
                                         "production"
                                       ]
@@ -73513,8 +73515,6 @@
                                     "type": "string",
                                     "enum": [
                                       "development",
-                                      "development",
-                                      "preview",
                                       "preview",
                                       "production"
                                     ]
@@ -73531,8 +73531,6 @@
                                       "type": "string",
                                       "enum": [
                                         "development",
-                                        "development",
-                                        "preview",
                                         "preview",
                                         "production"
                                       ]
@@ -94617,6 +94615,9 @@
           },
           "429": {
             "description": ""
+          },
+          "500": {
+            "description": ""
           }
         },
         "parameters": [
@@ -94714,6 +94715,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "500": {
             "description": ""
           }
         },
@@ -95505,6 +95509,9 @@
           },
           "410": {
             "description": ""
+          },
+          "500": {
+            "description": ""
           }
         },
         "parameters": [
@@ -95600,7 +95607,7 @@
                           },
                           "tokenClaims": {
                             "type": "object",
-                            "description": "The claims that KMS should include in signed JWTs for this policy.",
+                            "description": "The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.",
                             "additionalProperties": true
                           }
                         }
@@ -95625,7 +95632,7 @@
                           },
                           "tokenClaims": {
                             "type": "object",
-                            "description": "The claims that KMS should include in signed JWTs for this policy.",
+                            "description": "The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.",
                             "additionalProperties": true
                           }
                         }
@@ -95650,7 +95657,7 @@
                           },
                           "tokenClaims": {
                             "type": "object",
-                            "description": "The claims that KMS should include in signed JWTs for this policy.",
+                            "description": "The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.",
                             "additionalProperties": true
                           }
                         }
@@ -95808,6 +95815,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "500": {
             "description": ""
           }
         },
@@ -96023,6 +96033,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "500": {
             "description": ""
           }
         },
@@ -96424,6 +96437,9 @@
           },
           "410": {
             "description": ""
+          },
+          "500": {
+            "description": ""
           }
         },
         "parameters": [
@@ -96804,6 +96820,9 @@
           },
           "410": {
             "description": ""
+          },
+          "500": {
+            "description": ""
           }
         },
         "parameters": [
@@ -97175,6 +97194,9 @@
           },
           "410": {
             "description": ""
+          },
+          "500": {
+            "description": ""
           }
         },
         "parameters": [
@@ -97259,7 +97281,13 @@
           "404": {
             "description": ""
           },
+          "409": {
+            "description": ""
+          },
           "410": {
+            "description": ""
+          },
+          "500": {
             "description": ""
           }
         },
@@ -97297,7 +97325,7 @@
     },
     "/v1/kms/issuers/{issuerId}/policies": {
       "post": {
-        "description": "Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.",
+        "description": "Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match.",
         "operationId": "createKmsIssuerPolicy",
         "security": [
           {
@@ -97435,7 +97463,13 @@
           "404": {
             "description": ""
           },
+          "409": {
+            "description": ""
+          },
           "410": {
+            "description": ""
+          },
+          "500": {
             "description": ""
           }
         },
@@ -97503,7 +97537,7 @@
                   },
                   "tokenClaims": {
                     "type": "object",
-                    "description": "The claims that KMS should include in signed JWTs for this policy.",
+                    "description": "The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.",
                     "additionalProperties": true
                   }
                 }
@@ -97515,7 +97549,7 @@
     },
     "/v1/kms/issuers/{issuerId}/policies/{kind}/{policyKey}": {
       "patch": {
-        "description": "Update an existing KMS issuer policy's environments or token claims.",
+        "description": "Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.",
         "operationId": "updateKmsIssuerPolicy",
         "security": [
           {
@@ -97653,7 +97687,13 @@
           "404": {
             "description": ""
           },
+          "409": {
+            "description": ""
+          },
           "410": {
+            "description": ""
+          },
+          "500": {
             "description": ""
           }
         },
@@ -97676,19 +97716,20 @@
             "schema": {
               "type": "string",
               "enum": [
-                "project-grant"
+                "project-grant",
+                "oidc-grant"
               ],
               "description": "The issuer policy kind."
             }
           },
           {
             "name": "policyKey",
-            "description": "The policy identifier.",
+            "description": "The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The policy identifier."
+              "description": "The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId."
             }
           },
           {
@@ -97729,7 +97770,7 @@
                   },
                   "tokenClaims": {
                     "type": "object",
-                    "description": "The claims that KMS should include in signed JWTs for this policy. Pass null to remove them.",
+                    "description": "The claims that KMS should include in signed JWTs for this policy, at most 16 KiB as JSON. Pass null to remove them.",
                     "additionalProperties": true,
                     "nullable": true
                   }
@@ -97767,7 +97808,13 @@
           "404": {
             "description": ""
           },
+          "409": {
+            "description": ""
+          },
           "410": {
+            "description": ""
+          },
+          "500": {
             "description": ""
           }
         },
@@ -97792,6 +97839,7 @@
               "enum": [
                 "project-grant",
                 "connex-grant",
+                "oidc-grant",
                 "integration-tokens-grant"
               ],
               "description": "The issuer policy kind."
@@ -97799,12 +97847,12 @@
           },
           {
             "name": "policyKey",
-            "description": "The policy identifier.",
+            "description": "The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The policy identifier."
+              "description": "The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId."
             }
           },
           {
@@ -105164,6 +105212,20 @@
                                 "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                               },
                               "schedule": {
+                                "items": {
+                                  "$ref": "#/components/schemas/ACLAction"
+                                },
+                                "type": "array",
+                                "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                              },
+                              "schedulePayload": {
+                                "items": {
+                                  "$ref": "#/components/schemas/ACLAction"
+                                },
+                                "type": "array",
+                                "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                              },
+                              "schedulePayloadPreview": {
                                 "items": {
                                   "$ref": "#/components/schemas/ACLAction"
                                 },
@@ -117303,8 +117365,6 @@
                                         "type": "string",
                                         "enum": [
                                           "development",
-                                          "development",
-                                          "preview",
                                           "preview",
                                           "production"
                                         ]
@@ -117315,8 +117375,6 @@
                                       "type": "string",
                                       "enum": [
                                         "development",
-                                        "development",
-                                        "preview",
                                         "preview",
                                         "production"
                                       ]
@@ -121983,8 +122041,6 @@
                                             "type": "string",
                                             "enum": [
                                               "development",
-                                              "development",
-                                              "preview",
                                               "preview",
                                               "production"
                                             ]
@@ -121995,8 +122051,6 @@
                                           "type": "string",
                                           "enum": [
                                             "development",
-                                            "development",
-                                            "preview",
                                             "preview",
                                             "production"
                                           ]
@@ -127632,8 +127686,6 @@
                                             "type": "string",
                                             "enum": [
                                               "development",
-                                              "development",
-                                              "preview",
                                               "preview",
                                               "production"
                                             ]
@@ -127644,8 +127696,6 @@
                                           "type": "string",
                                           "enum": [
                                             "development",
-                                            "development",
-                                            "preview",
                                             "preview",
                                             "production"
                                           ]
@@ -131346,6 +131396,20 @@
                                     "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                                   },
                                   "schedule": {
+                                    "items": {
+                                      "$ref": "#/components/schemas/ACLAction"
+                                    },
+                                    "type": "array",
+                                    "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                                  },
+                                  "schedulePayload": {
+                                    "items": {
+                                      "$ref": "#/components/schemas/ACLAction"
+                                    },
+                                    "type": "array",
+                                    "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                                  },
+                                  "schedulePayloadPreview": {
                                     "items": {
                                       "$ref": "#/components/schemas/ACLAction"
                                     },
@@ -136519,8 +136583,6 @@
                                   "type": "string",
                                   "enum": [
                                     "development",
-                                    "development",
-                                    "preview",
                                     "preview",
                                     "production"
                                   ]
@@ -136531,8 +136593,6 @@
                                 "type": "string",
                                 "enum": [
                                   "development",
-                                  "development",
-                                  "preview",
                                   "preview",
                                   "production"
                                 ]
@@ -140233,6 +140293,20 @@
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
                         "schedule": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "schedulePayload": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "schedulePayloadPreview": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
                           },
@@ -145677,8 +145751,6 @@
                                   "type": "string",
                                   "enum": [
                                     "development",
-                                    "development",
-                                    "preview",
                                     "preview",
                                     "production"
                                   ]
@@ -145688,9 +145760,9 @@
                               {
                                 "type": "string",
                                 "enum": [
-                                  "production",
+                                  "development",
                                   "preview",
-                                  "development"
+                                  "production"
                                 ]
                               }
                             ]
@@ -149422,6 +149494,20 @@
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
                         "schedule": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "schedulePayload": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "schedulePayloadPreview": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
                           },
@@ -154155,16 +154241,21 @@
                             "oneOf": [
                               {
                                 "items": {
-                                  "type": "string"
+                                  "type": "string",
+                                  "enum": [
+                                    "development",
+                                    "preview",
+                                    "production"
+                                  ]
                                 },
                                 "type": "array"
                               },
                               {
                                 "type": "string",
                                 "enum": [
-                                  "production",
+                                  "development",
                                   "preview",
-                                  "development"
+                                  "production"
                                 ]
                               }
                             ]
@@ -157863,6 +157954,20 @@
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
                         "schedule": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "schedulePayload": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "schedulePayloadPreview": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
                           },
@@ -163956,8 +164061,6 @@
                                   "type": "string",
                                   "enum": [
                                     "development",
-                                    "development",
-                                    "preview",
                                     "preview",
                                     "production"
                                   ]
@@ -163968,8 +164071,6 @@
                                 "type": "string",
                                 "enum": [
                                   "development",
-                                  "development",
-                                  "preview",
                                   "preview",
                                   "production"
                                 ]
@@ -167670,6 +167771,20 @@
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
                         "schedule": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "schedulePayload": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "schedulePayloadPreview": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
                           },
@@ -172400,8 +172515,6 @@
                                   "type": "string",
                                   "enum": [
                                     "development",
-                                    "development",
-                                    "preview",
                                     "preview",
                                     "production"
                                   ]
@@ -172412,8 +172525,6 @@
                                 "type": "string",
                                 "enum": [
                                   "development",
-                                  "development",
-                                  "preview",
                                   "preview",
                                   "production"
                                 ]
@@ -176114,6 +176225,20 @@
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
                         "schedule": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "schedulePayload": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "schedulePayloadPreview": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
                           },
@@ -182145,8 +182270,6 @@
                                   "type": "string",
                                   "enum": [
                                     "development",
-                                    "development",
-                                    "preview",
                                     "preview",
                                     "production"
                                   ]
@@ -182157,8 +182280,6 @@
                                 "type": "string",
                                 "enum": [
                                   "development",
-                                  "development",
-                                  "preview",
                                   "preview",
                                   "production"
                                 ]
@@ -182604,8 +182725,6 @@
                                       "type": "string",
                                       "enum": [
                                         "development",
-                                        "development",
-                                        "preview",
                                         "preview",
                                         "production"
                                       ]
@@ -182616,8 +182735,6 @@
                                     "type": "string",
                                     "enum": [
                                       "development",
-                                      "development",
-                                      "preview",
                                       "preview",
                                       "production"
                                     ]
@@ -183073,8 +183190,6 @@
                                       "type": "string",
                                       "enum": [
                                         "development",
-                                        "development",
-                                        "preview",
                                         "preview",
                                         "production"
                                       ]
@@ -183085,8 +183200,6 @@
                                     "type": "string",
                                     "enum": [
                                       "development",
-                                      "development",
-                                      "preview",
                                       "preview",
                                       "production"
                                     ]
@@ -183693,9 +183806,9 @@
                                   "items": {
                                     "type": "string",
                                     "enum": [
-                                      "production",
+                                      "development",
                                       "preview",
-                                      "development"
+                                      "production"
                                     ]
                                   },
                                   "type": "array"
@@ -183703,9 +183816,9 @@
                                 {
                                   "type": "string",
                                   "enum": [
-                                    "production",
+                                    "development",
                                     "preview",
-                                    "development"
+                                    "production"
                                   ]
                                 }
                               ]
@@ -184159,16 +184272,21 @@
                                 "oneOf": [
                                   {
                                     "items": {
-                                      "type": "string"
+                                      "type": "string",
+                                      "enum": [
+                                        "development",
+                                        "preview",
+                                        "production"
+                                      ]
                                     },
                                     "type": "array"
                                   },
                                   {
                                     "type": "string",
                                     "enum": [
-                                      "production",
+                                      "development",
                                       "preview",
-                                      "development"
+                                      "production"
                                     ]
                                   }
                                 ]
@@ -184262,8 +184380,6 @@
                                       "type": "string",
                                       "enum": [
                                         "development",
-                                        "development",
-                                        "preview",
                                         "preview",
                                         "production"
                                       ]
@@ -184273,9 +184389,9 @@
                                   {
                                     "type": "string",
                                     "enum": [
-                                      "production",
+                                      "development",
                                       "preview",
-                                      "development"
+                                      "production"
                                     ]
                                   }
                                 ]
@@ -184289,9 +184405,9 @@
                                     "items": {
                                       "type": "string",
                                       "enum": [
-                                        "production",
+                                        "development",
                                         "preview",
-                                        "development"
+                                        "production"
                                       ]
                                     },
                                     "type": "array"
@@ -184971,8 +185087,6 @@
                                 "type": "string",
                                 "enum": [
                                   "development",
-                                  "development",
-                                  "preview",
                                   "preview",
                                   "production"
                                 ]
@@ -184982,9 +185096,9 @@
                             {
                               "type": "string",
                               "enum": [
-                                "production",
+                                "development",
                                 "preview",
-                                "development"
+                                "production"
                               ]
                             }
                           ]
@@ -185401,9 +185515,9 @@
                               "items": {
                                 "type": "string",
                                 "enum": [
-                                  "production",
+                                  "development",
                                   "preview",
-                                  "development"
+                                  "production"
                                 ]
                               },
                               "type": "array"
@@ -185411,9 +185525,9 @@
                             {
                               "type": "string",
                               "enum": [
-                                "production",
+                                "development",
                                 "preview",
-                                "development"
+                                "production"
                               ]
                             }
                           ]
@@ -185857,16 +185971,21 @@
                           "oneOf": [
                             {
                               "items": {
-                                "type": "string"
+                                "type": "string",
+                                "enum": [
+                                  "development",
+                                  "preview",
+                                  "production"
+                                ]
                               },
                               "type": "array"
                             },
                             {
                               "type": "string",
                               "enum": [
-                                "production",
+                                "development",
                                 "preview",
-                                "development"
+                                "production"
                               ]
                             }
                           ]
@@ -186003,7 +186122,6 @@
                   "oneOf": [
                     {
                       "items": {
-                        "nullable": true,
                         "properties": {
                           "comment": {
                             "type": "string"
@@ -186408,8 +186526,6 @@
                                   "type": "string",
                                   "enum": [
                                     "development",
-                                    "development",
-                                    "preview",
                                     "preview",
                                     "production"
                                   ]
@@ -186419,9 +186535,9 @@
                               {
                                 "type": "string",
                                 "enum": [
-                                  "production",
+                                  "development",
                                   "preview",
-                                  "development"
+                                  "production"
                                 ]
                               }
                             ]
@@ -186876,8 +186992,6 @@
                                 "type": "string",
                                 "enum": [
                                   "development",
-                                  "development",
-                                  "preview",
                                   "preview",
                                   "production"
                                 ]
@@ -186887,9 +187001,9 @@
                             {
                               "type": "string",
                               "enum": [
-                                "production",
+                                "development",
                                 "preview",
-                                "development"
+                                "production"
                               ]
                             }
                           ]
@@ -186925,13 +187039,13 @@
                       },
                       "required": [
                         "key",
+                        "system",
                         "type",
                         "value"
                       ],
                       "type": "object"
                     },
                     {
-                      "nullable": true,
                       "properties": {
                         "comment": {
                           "type": "string"
@@ -187336,8 +187450,6 @@
                                 "type": "string",
                                 "enum": [
                                   "development",
-                                  "development",
-                                  "preview",
                                   "preview",
                                   "production"
                                 ]
@@ -187347,9 +187459,9 @@
                             {
                               "type": "string",
                               "enum": [
-                                "production",
+                                "development",
                                 "preview",
-                                "development"
+                                "production"
                               ]
                             }
                           ]
@@ -187901,8 +188013,6 @@
                             "type": "string",
                             "enum": [
                               "development",
-                              "development",
-                              "preview",
                               "preview",
                               "production"
                             ]
@@ -187913,8 +188023,6 @@
                           "type": "string",
                           "enum": [
                             "development",
-                            "development",
-                            "preview",
                             "preview",
                             "production"
                           ]
@@ -195133,8 +195241,6 @@
                                   "type": "string",
                                   "enum": [
                                     "development",
-                                    "development",
-                                    "preview",
                                     "preview",
                                     "production"
                                   ]
@@ -195145,8 +195251,6 @@
                                 "type": "string",
                                 "enum": [
                                   "development",
-                                  "development",
-                                  "preview",
                                   "preview",
                                   "production"
                                 ]
@@ -198853,6 +198957,20 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "schedulePayload": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "schedulePayloadPreview": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "schedulePreview": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -201958,11 +202076,11 @@
         "parameters": [
           {
             "name": "project",
-            "description": "The unique identifier or name of the project to list named sandboxes for.",
+            "description": "The unique identifier or name of the project to list named sandboxes for. Required unless using a Vercel OIDC token scoped to a project.",
             "in": "query",
             "required": false,
             "schema": {
-              "description": "The unique identifier or name of the project to list named sandboxes for.",
+              "description": "The unique identifier or name of the project to list named sandboxes for. Required unless using a Vercel OIDC token scoped to a project.",
               "type": "string",
               "example": "prj_abc123"
             }
@@ -210896,7 +211014,7 @@
     },
     "/v1/security/firewall/config": {
       "get": {
-        "description": "Lists WAF configs for a project",
+        "description": "Lists WAF configs for a project. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.",
         "operationId": "getSecurityFirewallConfig",
         "security": [],
         "summary": "Returns activated WAF config",
@@ -221493,7 +221611,7 @@
     },
     "/v1/security/firewall/team-config": {
       "get": {
-        "description": "List the team-scoped WAF config: returns the `active` and `draft` versions in a single call (the shape the editor consumes). Team-scoped mirror of list-firewall-config.",
+        "description": "Lists WAF configs for a team. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.",
         "operationId": "listTeamFirewallConfigs",
         "security": [
           {
@@ -246085,7 +246203,7 @@
     },
     "/v1/security/page-integrity/inventory/clear": {
       "post": {
-        "description": "Clear all Page Integrity inventory resources for a project.",
+        "description": "Clear all Page Integrity inventory items for a project. Even if the inventory is already empty, this operation deletes saved `connect-src` normalization rules and disables blocking by switching enforcement to `report-only`.",
         "operationId": "clearPageIntegrityInventory",
         "security": [
           {
@@ -293794,6 +293912,58 @@
               },
               {
                 "properties": {
+                  "configRevision": {
+                    "type": "number"
+                  },
+                  "managedProductId": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "configRevision",
+                  "managedProductId",
+                  "projectId",
+                  "projectName"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "managedProductId": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "managedProductId",
+                  "method",
+                  "path",
+                  "projectId",
+                  "projectName"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "projectId": {
                     "type": "string"
                   },
@@ -302922,6 +303092,163 @@
               },
               {
                 "properties": {
+                  "branch": {
+                    "type": "string"
+                  },
+                  "databaseId": {
+                    "type": "string"
+                  },
+                  "deploymentId": {
+                    "type": "string",
+                    "description": "Set when a deployment's OIDC token, not a user, made the request."
+                  },
+                  "environment": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
+                  "region": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "databaseId",
+                  "environment",
+                  "projectId",
+                  "projectName",
+                  "region"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "branch": {
+                    "type": "string"
+                  },
+                  "databaseId": {
+                    "type": "string"
+                  },
+                  "environment": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
+                  "errorCode": {
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "failedQueryIndex": {
+                    "nullable": true,
+                    "type": "number"
+                  },
+                  "queries": {
+                    "items": {
+                      "properties": {
+                        "command": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "rowCount": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "command"
+                      ],
+                      "type": "object",
+                      "description": "Each statement's command tag and row count. Query text and results are never recorded."
+                    },
+                    "type": "array",
+                    "description": "Each statement's command tag and row count. Query text and results are never recorded."
+                  },
+                  "queryCount": {
+                    "type": "number"
+                  },
+                  "queryType": {
+                    "type": "string",
+                    "enum": [
+                      "data-edit",
+                      "data-view",
+                      "schema",
+                      "user"
+                    ]
+                  },
+                  "readonly": {
+                    "type": "boolean",
+                    "enum": [
+                      false,
+                      true
+                    ]
+                  },
+                  "rolledBack": {
+                    "type": "boolean",
+                    "enum": [
+                      false,
+                      true
+                    ]
+                  }
+                },
+                "required": [
+                  "databaseId",
+                  "environment",
+                  "errorCode",
+                  "failedQueryIndex",
+                  "projectId",
+                  "projectName",
+                  "queries",
+                  "queryCount",
+                  "queryType",
+                  "readonly",
+                  "rolledBack"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "next": {
+                    "properties": {
+                      "poolTier": {
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "poolTier"
+                    ],
+                    "type": "object"
+                  },
+                  "previous": {
+                    "properties": {
+                      "poolTier": {
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "poolTier"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "next",
+                  "previous"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "projectId": {
                     "type": "string"
                   },
@@ -305882,10 +306209,19 @@
                   "algorithm": {
                     "type": "string"
                   },
+                  "appId": {
+                    "type": "string"
+                  },
+                  "grantId": {
+                    "type": "string"
+                  },
                   "issuerId": {
                     "type": "string"
                   },
                   "issuerName": {
+                    "type": "string"
+                  },
+                  "issuerUrl": {
                     "type": "string"
                   },
                   "managedBy": {
@@ -305893,6 +306229,10 @@
                   },
                   "origin": {
                     "type": "string"
+                  },
+                  "policyKind": {
+                    "type": "string",
+                    "description": "The kind of the policy attached while creating the issuer, if any."
                   }
                 },
                 "required": [
@@ -305944,6 +306284,9 @@
               },
               {
                 "properties": {
+                  "appId": {
+                    "type": "string"
+                  },
                   "clientId": {
                     "type": "string"
                   },
@@ -305953,10 +306296,16 @@
                     },
                     "type": "array"
                   },
+                  "grantId": {
+                    "type": "string"
+                  },
                   "issuerId": {
                     "type": "string"
                   },
                   "issuerName": {
+                    "type": "string"
+                  },
+                  "issuerUrl": {
                     "type": "string"
                   },
                   "kind": {
@@ -305976,10 +306325,59 @@
               },
               {
                 "properties": {
+                  "appId": {
+                    "type": "string"
+                  },
+                  "changedFields": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array",
+                    "description": "The names of the fields the update changed. Their values stay out of the event, which every team member can read."
+                  },
+                  "grantId": {
+                    "type": "string"
+                  },
                   "issuerId": {
                     "type": "string"
                   },
                   "issuerName": {
+                    "type": "string"
+                  },
+                  "issuerUrl": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "policyKey": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "issuerId",
+                  "issuerName",
+                  "kind",
+                  "policyKey"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "appId": {
+                    "type": "string"
+                  },
+                  "grantId": {
+                    "type": "string"
+                  },
+                  "issuerId": {
+                    "type": "string"
+                  },
+                  "issuerName": {
+                    "type": "string"
+                  },
+                  "issuerUrl": {
                     "type": "string"
                   },
                   "kind": {
@@ -315078,6 +315476,8 @@
               "login",
               "login-connection-linked",
               "login-connection-unlinked",
+              "managed-project-config-updated",
+              "managed-project-request-token-created",
               "manual-deployment-promotion-created",
               "marketplace-auto-card-collection-updated",
               "marketplace-billing-collection-updated",
@@ -315372,6 +315772,7 @@
               "schedule-disabled",
               "schedule-enabled",
               "schedule-invoked",
+              "schedule-payload-read",
               "schedule-updated",
               "secondary-email-added",
               "secondary-email-removed",
@@ -315565,6 +315966,10 @@
               "vercel-ci-run-approved",
               "vercel-ci-run-canceled",
               "vercel-ci-task-analysis-created",
+              "vercel-postgres-database-created",
+              "vercel-postgres-database-deleted",
+              "vercel-postgres-pool-tier-changed",
+              "vercel-postgres-sql-query-executed",
               "vercel-toolbar",
               "vpc-peering-connection-accepted",
               "vpc-peering-connection-deleted",
@@ -316221,6 +316626,8 @@
               "login",
               "login-connection-linked",
               "login-connection-unlinked",
+              "managed-project-config-updated",
+              "managed-project-request-token-created",
               "manual-deployment-promotion-created",
               "marketplace-auto-card-collection-updated",
               "marketplace-billing-collection-updated",
@@ -316515,6 +316922,7 @@
               "schedule-disabled",
               "schedule-enabled",
               "schedule-invoked",
+              "schedule-payload-read",
               "schedule-updated",
               "secondary-email-added",
               "secondary-email-removed",
@@ -316708,6 +317116,10 @@
               "vercel-ci-run-approved",
               "vercel-ci-run-canceled",
               "vercel-ci-task-analysis-created",
+              "vercel-postgres-database-created",
+              "vercel-postgres-database-deleted",
+              "vercel-postgres-pool-tier-changed",
+              "vercel-postgres-sql-query-executed",
               "vercel-toolbar",
               "vpc-peering-connection-accepted",
               "vpc-peering-connection-deleted",
@@ -317122,6 +317534,8 @@
                 "login",
                 "login-connection-linked",
                 "login-connection-unlinked",
+                "managed-project-config-updated",
+                "managed-project-request-token-created",
                 "manual-deployment-promotion-created",
                 "marketplace-auto-card-collection-updated",
                 "marketplace-billing-collection-updated",
@@ -317416,6 +317830,7 @@
                 "schedule-disabled",
                 "schedule-enabled",
                 "schedule-invoked",
+                "schedule-payload-read",
                 "schedule-updated",
                 "secondary-email-added",
                 "secondary-email-removed",
@@ -317609,6 +318024,10 @@
                 "vercel-ci-run-approved",
                 "vercel-ci-run-canceled",
                 "vercel-ci-task-analysis-created",
+                "vercel-postgres-database-created",
+                "vercel-postgres-database-deleted",
+                "vercel-postgres-pool-tier-changed",
+                "vercel-postgres-sql-query-executed",
                 "vercel-toolbar",
                 "vpc-peering-connection-accepted",
                 "vpc-peering-connection-deleted",
