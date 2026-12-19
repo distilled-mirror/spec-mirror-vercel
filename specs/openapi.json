@@ -21811,6 +21811,14 @@
                         "properties": {
                           "config": {
                             "properties": {
+                              "architecture": {
+                                "type": "string",
+                                "enum": [
+                                  "amd64",
+                                  "arm64"
+                                ],
+                                "description": "Target CPU architecture. Defaults to amd64."
+                              },
                               "command": {
                                 "items": {
                                   "type": "string"
@@ -21981,6 +21989,14 @@
                                         false,
                                         true
                                       ]
+                                    },
+                                    "architecture": {
+                                      "type": "string",
+                                      "enum": [
+                                        "amd64",
+                                        "arm64"
+                                      ],
+                                      "description": "CPU architecture at launch. Defaults to amd64."
                                     },
                                     "id": {
                                       "type": "string"
@@ -93126,12 +93142,15 @@
             "description": "One of the provided values in the request body is invalid.\nOne of the provided values in the request query is invalid."
           },
           "401": {
-            "description": ""
+            "description": "The request is not authorized."
           },
           "403": {
             "description": ""
           },
           "404": {
+            "description": ""
+          },
+          "410": {
             "description": ""
           },
           "429": {
@@ -93227,12 +93246,15 @@
             "description": "One of the provided values in the request body is invalid.\nOne of the provided values in the request query is invalid."
           },
           "401": {
-            "description": ""
+            "description": "The request is not authorized."
           },
           "403": {
             "description": ""
           },
           "404": {
+            "description": ""
+          },
+          "410": {
             "description": ""
           },
           "429": {
@@ -96070,7 +96092,7 @@
     },
     "/v1/kms/issuers/{issuerId}/policies/{kind}/{policyKey}": {
       "patch": {
-        "description": "Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.",
+        "description": "Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and the token claims of a project, App or OIDC grant can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.",
         "operationId": "updateKmsIssuerPolicy",
         "security": [
           {
@@ -96238,6 +96260,7 @@
               "type": "string",
               "enum": [
                 "project-grant",
+                "app-grant",
                 "oidc-grant"
               ],
               "description": "The issuer policy kind."
@@ -96245,12 +96268,12 @@
           },
           {
             "name": "policyKey",
-            "description": "The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.",
+            "description": "The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId.",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId."
+              "description": "The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId."
             }
           },
           {
@@ -96360,6 +96383,7 @@
               "enum": [
                 "project-grant",
                 "connex-grant",
+                "app-grant",
                 "oidc-grant",
                 "integration-tokens-grant"
               ],
@@ -96368,12 +96392,12 @@
           },
           {
             "name": "policyKey",
-            "description": "The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.",
+            "description": "The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId.",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId."
+              "description": "The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId."
             }
           },
           {
@@ -102075,6 +102099,13 @@
                                 "type": "array",
                                 "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                               },
+                              "aiGatewayInferenceHooks": {
+                                "items": {
+                                  "$ref": "#/components/schemas/ACLAction"
+                                },
+                                "type": "array",
+                                "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                              },
                               "aiGatewayPrivateModels": {
                                 "items": {
                                   "$ref": "#/components/schemas/ACLAction"
@@ -102929,6 +102960,13 @@
                                 "type": "array",
                                 "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                               },
+                              "kmsSignature": {
+                                "items": {
+                                  "$ref": "#/components/schemas/ACLAction"
+                                },
+                                "type": "array",
+                                "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                              },
                               "logDrain": {
                                 "items": {
                                   "$ref": "#/components/schemas/ACLAction"
@@ -103343,6 +103381,20 @@
                                 "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                               },
                               "postgres": {
+                                "items": {
+                                  "$ref": "#/components/schemas/ACLAction"
+                                },
+                                "type": "array",
+                                "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                              },
+                              "postgresDatabase": {
+                                "items": {
+                                  "$ref": "#/components/schemas/ACLAction"
+                                },
+                                "type": "array",
+                                "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                              },
+                              "postgresDatabasePreview": {
                                 "items": {
                                   "$ref": "#/components/schemas/ACLAction"
                                 },
@@ -107285,7 +107337,7 @@
                   },
                   "scope": {
                     "type": "object",
-                    "description": "Owner or project scope for the query"
+                    "description": "Owner or project scope for the query. For a team: {\"type\":\"owner\",\"ownerId\":\"team_xxx\"}. For one project: {\"type\":\"project\",\"ownerId\":\"team_xxx\",\"projectIds\":[\"prj_xxx\"]}, where projectIds has one project ID or name. ownerId is the ID of the team of the request."
                   },
                   "aggregation": {
                     "type": "string",
@@ -107304,7 +107356,7 @@
                   },
                   "limit": {
                     "type": "number",
-                    "description": "Maximum number of results"
+                    "description": "Maximum number of results, from 1 to 500. Defaults to 10."
                   },
                   "orderBy": {
                     "type": "string",
@@ -107324,11 +107376,11 @@
                   },
                   "startTime": {
                     "type": "string",
-                    "description": "Start timestamp"
+                    "description": "Start timestamp in ISO 8601 format in UTC, for example 2026-12-16T00:00:00Z"
                   },
                   "endTime": {
                     "type": "string",
-                    "description": "End timestamp"
+                    "description": "End timestamp in ISO 8601 format in UTC, for example 2026-12-17T00:00:00Z"
                   },
                   "bucketTimezone": {
                     "type": "string",
@@ -128267,6 +128319,13 @@
                                     "type": "array",
                                     "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                                   },
+                                  "aiGatewayInferenceHooks": {
+                                    "items": {
+                                      "$ref": "#/components/schemas/ACLAction"
+                                    },
+                                    "type": "array",
+                                    "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                                  },
                                   "aiGatewayPrivateModels": {
                                     "items": {
                                       "$ref": "#/components/schemas/ACLAction"
@@ -129121,6 +129180,13 @@
                                     "type": "array",
                                     "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                                   },
+                                  "kmsSignature": {
+                                    "items": {
+                                      "$ref": "#/components/schemas/ACLAction"
+                                    },
+                                    "type": "array",
+                                    "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                                  },
                                   "logDrain": {
                                     "items": {
                                       "$ref": "#/components/schemas/ACLAction"
@@ -129535,6 +129601,20 @@
                                     "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                                   },
                                   "postgres": {
+                                    "items": {
+                                      "$ref": "#/components/schemas/ACLAction"
+                                    },
+                                    "type": "array",
+                                    "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                                  },
+                                  "postgresDatabase": {
+                                    "items": {
+                                      "$ref": "#/components/schemas/ACLAction"
+                                    },
+                                    "type": "array",
+                                    "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                                  },
+                                  "postgresDatabasePreview": {
                                     "items": {
                                       "$ref": "#/components/schemas/ACLAction"
                                     },
@@ -137172,6 +137252,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "aiGatewayInferenceHooks": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "aiGatewayPrivateModels": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -138026,6 +138113,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "kmsSignature": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "logDrain": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -138440,6 +138534,20 @@
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
                         "postgres": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "postgresDatabase": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "postgresDatabasePreview": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
                           },
@@ -146381,6 +146489,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "aiGatewayInferenceHooks": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "aiGatewayPrivateModels": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -147235,6 +147350,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "kmsSignature": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "logDrain": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -147649,6 +147771,20 @@
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
                         "postgres": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "postgresDatabase": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "postgresDatabasePreview": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
                           },
@@ -154849,6 +154985,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "aiGatewayInferenceHooks": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "aiGatewayPrivateModels": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -155703,6 +155846,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "kmsSignature": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "logDrain": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -156117,6 +156267,20 @@
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
                         "postgres": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "postgresDatabase": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "postgresDatabasePreview": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
                           },
@@ -159109,7 +159273,7 @@
             "description": ""
           },
           "409": {
-            "description": "The provided name for the project is already being used\nThe project is currently being transferred."
+            "description": "The provided name for the project is already being used"
           },
           "410": {
             "description": ""
@@ -164674,6 +164838,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "aiGatewayInferenceHooks": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "aiGatewayPrivateModels": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -165528,6 +165699,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "kmsSignature": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "logDrain": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -165942,6 +166120,20 @@
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
                         "postgres": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "postgresDatabase": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "postgresDatabasePreview": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
                           },
@@ -173136,6 +173328,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "aiGatewayInferenceHooks": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "aiGatewayPrivateModels": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -173990,6 +174189,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "kmsSignature": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "logDrain": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -174404,6 +174610,20 @@
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
                         "postgres": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "postgresDatabase": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "postgresDatabasePreview": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
                           },
@@ -195870,6 +196090,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "aiGatewayInferenceHooks": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "aiGatewayPrivateModels": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -196724,6 +196951,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "kmsSignature": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "logDrain": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -197138,6 +197372,20 @@
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
                         "postgres": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "postgresDatabase": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "postgresDatabasePreview": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
                           },
@@ -216314,6 +216562,9 @@
           "404": {
             "description": ""
           },
+          "409": {
+            "description": ""
+          },
           "410": {
             "description": ""
           },
@@ -217184,6 +217435,9 @@
             "description": ""
           },
           "404": {
+            "description": ""
+          },
+          "409": {
             "description": ""
           },
           "410": {
@@ -226922,6 +227176,9 @@
           "404": {
             "description": ""
           },
+          "409": {
+            "description": ""
+          },
           "410": {
             "description": ""
           },
@@ -229460,6 +229717,9 @@
             "description": ""
           },
           "404": {
+            "description": ""
+          },
+          "409": {
             "description": ""
           },
           "410": {
@@ -236550,6 +236810,9 @@
           "404": {
             "description": ""
           },
+          "409": {
+            "description": ""
+          },
           "410": {
             "description": ""
           },
@@ -238533,6 +238796,9 @@
             "description": ""
           },
           "404": {
+            "description": ""
+          },
+          "409": {
             "description": ""
           },
           "410": {
@@ -249882,6 +250148,7 @@
                   "properties": {
                     "store": {
                       "type": "object",
+                      "description": "The fields `SerializedStoreBase` picks from the store record, restated so that the OpenAPI spec documents them. The OpenAPI generator reads each property's type where it is declared. These fields are declared on the generic `DynamoDbStoreBase<T, S>`, eg. `type: T`, and the generator can't convert an unresolved type parameter. It then drops every picked field, so the spec listed no `id` or `name` for a store. Intersect a serialized store with this type where a handler sends it. The generator reads these declarations instead, and assigning a serialized store fails to compile if a field here stops matching the store record.",
                       "properties": {
                         "projectFilter": {
                           "properties": {
@@ -250128,11 +250395,68 @@
                             false,
                             true
                           ]
+                        },
+                        "billingState": {
+                          "type": "string",
+                          "enum": [
+                            "active",
+                            "suspended"
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "number"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "inactiveDeletesAt": {
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "locked": {
+                          "type": "boolean",
+                          "enum": [
+                            false,
+                            true
+                          ]
+                        },
+                        "lockedUpdatedAt": {
+                          "type": "number"
+                        },
+                        "lockedUpdatedBy": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "ownerId": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "blob",
+                            "edge-config",
+                            "integration",
+                            "postgres",
+                            "redis"
+                          ]
+                        },
+                        "updatedAt": {
+                          "nullable": true,
+                          "type": "number"
                         }
                       },
                       "required": [
+                        "billingState",
+                        "createdAt",
+                        "id",
+                        "name",
+                        "ownerId",
                         "projectsMetadata",
                         "status",
+                        "type",
+                        "updatedAt",
                         "usageQuotaExceeded"
                       ]
                     }
@@ -250230,6 +250554,7 @@
                     "store": {
                       "nullable": true,
                       "type": "object",
+                      "description": "OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can't read those (see above).",
                       "properties": {
                         "projectFilter": {
                           "properties": {
@@ -250533,15 +250858,68 @@
                         },
                         "size": {
                           "type": "number"
+                        },
+                        "billingState": {
+                          "type": "string",
+                          "enum": [
+                            "active",
+                            "suspended"
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "number"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "inactiveDeletesAt": {
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "locked": {
+                          "type": "boolean",
+                          "enum": [
+                            false,
+                            true
+                          ]
+                        },
+                        "lockedUpdatedAt": {
+                          "type": "number"
+                        },
+                        "lockedUpdatedBy": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "ownerId": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "blob"
+                          ]
+                        },
+                        "updatedAt": {
+                          "nullable": true,
+                          "type": "number"
                         }
                       },
                       "required": [
+                        "billingState",
                         "count",
+                        "createdAt",
+                        "id",
                         "isTokenExpired",
+                        "name",
+                        "ownerId",
                         "projectsMetadata",
                         "region",
                         "size",
                         "status",
+                        "type",
+                        "updatedAt",
                         "usageQuotaExceeded"
                       ]
                     }
@@ -258135,6 +258513,9 @@
           "410": {
             "description": ""
           },
+          "500": {
+            "description": ""
+          },
           "503": {
             "description": ""
           }
@@ -259081,10 +259462,16 @@
           "403": {
             "description": ""
           },
+          "404": {
+            "description": ""
+          },
           "409": {
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "500": {
             "description": ""
           }
         },
@@ -265897,6 +266284,9 @@
                                                 },
                                                 "reason": {
                                                   "type": "string"
+                                                },
+                                                "message": {
+                                                  "type": "string"
                                                 }
                                               },
                                               "required": [
@@ -268635,6 +269025,9 @@
                                       },
                                       "reason": {
                                         "type": "string"
+                                      },
+                                      "message": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -269243,6 +269636,9 @@
                                   },
                                   "reason": {
                                     "type": "string"
+                                  },
+                                  "message": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -269663,6 +270059,9 @@
                                           "type": "string"
                                         },
                                         "reason": {
+                                          "type": "string"
+                                        },
+                                        "message": {
                                           "type": "string"
                                         }
                                       },
@@ -298119,6 +298518,37 @@
               },
               {
                 "properties": {
+                  "directoryType": {
+                    "type": "string"
+                  },
+                  "entitlement": {
+                    "type": "string"
+                  },
+                  "user": {
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "username": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "username"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "entitlement",
+                  "user"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "entitlements": {
                     "items": {
                       "type": "string"
@@ -301050,6 +301480,12 @@
                       "enforce",
                       "shadow"
                     ]
+                  },
+                  "via": {
+                    "type": "string",
+                    "enum": [
+                      "mcp"
+                    ]
                   }
                 },
                 "required": [
@@ -301077,6 +301513,13 @@
                       null
                     ],
                     "description": "`null` when there was no config before: a set-up, not a switch."
+                  },
+                  "via": {
+                    "type": "string",
+                    "enum": [
+                      "mcp"
+                    ],
+                    "description": "Only a set-up with the Vercel credential scan can come this way."
                   }
                 },
                 "required": [
@@ -301135,6 +301578,12 @@
                   },
                   "timeoutMs": {
                     "type": "number"
+                  },
+                  "via": {
+                    "type": "string",
+                    "enum": [
+                      "mcp"
+                    ]
                   }
                 },
                 "type": "object",
@@ -301790,6 +302239,38 @@
                   "projectName": {
                     "type": "string"
                   },
+                  "expiresAt": {
+                    "type": "number",
+                    "description": "When the token stops opening connections, in milliseconds."
+                  }
+                },
+                "required": [
+                  "databaseId",
+                  "environment",
+                  "expiresAt",
+                  "projectId",
+                  "projectName"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "branch": {
+                    "type": "string"
+                  },
+                  "databaseId": {
+                    "type": "string"
+                  },
+                  "environment": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
                   "errorCode": {
                     "nullable": true,
                     "type": "string"
@@ -302077,6 +302558,47 @@
                   },
                   "configChanges": {
                     "items": {
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "configVersion": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "configVersion"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "configChangeCount": {
+                    "type": "number"
+                  },
+                  "configChanges": {
+                    "items": {
+                      "properties": {
+                        "action": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "action",
+                        "id"
+                      ],
                       "type": "object"
                     },
                     "type": "array"
@@ -302947,6 +303469,116 @@
               },
               {
                 "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "accept",
+                      "reject"
+                    ]
+                  },
+                  "awsState": {
+                    "type": "string"
+                  },
+                  "previousStatus": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "endpoint": {
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "project"
+                    ]
+                  }
+                },
+                "required": [
+                  "action",
+                  "awsState",
+                  "endpoint",
+                  "previousStatus",
+                  "projectId",
+                  "scope",
+                  "status"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "accept",
+                      "reject"
+                    ]
+                  },
+                  "awsState": {
+                    "type": "string"
+                  },
+                  "previousStatus": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "configurationId": {
+                    "type": "string"
+                  },
+                  "endpoint": {
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "network"
+                    ]
+                  }
+                },
+                "required": [
+                  "action",
+                  "awsState",
+                  "configurationId",
+                  "endpoint",
+                  "previousStatus",
+                  "scope",
+                  "status"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "current": {
                     "properties": {
                       "awsServiceName": {
@@ -303656,6 +304288,7 @@
                         "read-write:ai-gateway-budgets",
                         "read-write:ai-gateway-byok-credentials",
                         "read-write:ai-gateway-guardrails",
+                        "read-write:ai-gateway-inference-hooks",
                         "read-write:ai-gateway-own-budget",
                         "read-write:ai-gateway-private-models",
                         "read-write:ai-gateway-rules",
@@ -303702,6 +304335,7 @@
                         "read:ai-gateway-budgets",
                         "read:ai-gateway-byok-credentials",
                         "read:ai-gateway-guardrails",
+                        "read:ai-gateway-inference-hooks",
                         "read:ai-gateway-private-models",
                         "read:ai-gateway-rules",
                         "read:ai-gateway-virtual-model-configs",
@@ -303742,6 +304376,7 @@
                         "read:webhooks",
                         "use:ai-gateway",
                         "use:github",
+                        "use:kms",
                         "use:private-npm",
                         "use:project-flags-overrides-non-production",
                         "use:project-flags-overrides-production"
@@ -303804,6 +304439,7 @@
                         "read-write:ai-gateway-budgets",
                         "read-write:ai-gateway-byok-credentials",
                         "read-write:ai-gateway-guardrails",
+                        "read-write:ai-gateway-inference-hooks",
                         "read-write:ai-gateway-own-budget",
                         "read-write:ai-gateway-private-models",
                         "read-write:ai-gateway-rules",
@@ -303850,6 +304486,7 @@
                         "read:ai-gateway-budgets",
                         "read:ai-gateway-byok-credentials",
                         "read:ai-gateway-guardrails",
+                        "read:ai-gateway-inference-hooks",
                         "read:ai-gateway-private-models",
                         "read:ai-gateway-rules",
                         "read:ai-gateway-virtual-model-configs",
@@ -303890,6 +304527,7 @@
                         "read:webhooks",
                         "use:ai-gateway",
                         "use:github",
+                        "use:kms",
                         "use:private-npm",
                         "use:project-flags-overrides-non-production",
                         "use:project-flags-overrides-production"
@@ -303932,6 +304570,7 @@
                             "read-write:ai-gateway-budgets",
                             "read-write:ai-gateway-byok-credentials",
                             "read-write:ai-gateway-guardrails",
+                            "read-write:ai-gateway-inference-hooks",
                             "read-write:ai-gateway-own-budget",
                             "read-write:ai-gateway-private-models",
                             "read-write:ai-gateway-rules",
@@ -303977,6 +304616,7 @@
                             "read:ai-gateway-budgets",
                             "read:ai-gateway-byok-credentials",
                             "read:ai-gateway-guardrails",
+                            "read:ai-gateway-inference-hooks",
                             "read:ai-gateway-private-models",
                             "read:ai-gateway-rules",
                             "read:ai-gateway-virtual-model-configs",
@@ -304015,6 +304655,7 @@
                             "read:web-analytics",
                             "read:webhooks",
                             "use:ai-gateway",
+                            "use:kms",
                             "use:private-npm",
                             "use:project-flags-overrides-non-production",
                             "use:project-flags-overrides-production"
@@ -304089,6 +304730,7 @@
                             "read-write:ai-gateway-budgets",
                             "read-write:ai-gateway-byok-credentials",
                             "read-write:ai-gateway-guardrails",
+                            "read-write:ai-gateway-inference-hooks",
                             "read-write:ai-gateway-own-budget",
                             "read-write:ai-gateway-private-models",
                             "read-write:ai-gateway-rules",
@@ -304134,6 +304776,7 @@
                             "read:ai-gateway-budgets",
                             "read:ai-gateway-byok-credentials",
                             "read:ai-gateway-guardrails",
+                            "read:ai-gateway-inference-hooks",
                             "read:ai-gateway-private-models",
                             "read:ai-gateway-rules",
                             "read:ai-gateway-virtual-model-configs",
@@ -304172,6 +304815,7 @@
                             "read:web-analytics",
                             "read:webhooks",
                             "use:ai-gateway",
+                            "use:kms",
                             "use:private-npm",
                             "use:project-flags-overrides-non-production",
                             "use:project-flags-overrides-production"
@@ -304262,6 +304906,7 @@
                         "read-write:ai-gateway-budgets",
                         "read-write:ai-gateway-byok-credentials",
                         "read-write:ai-gateway-guardrails",
+                        "read-write:ai-gateway-inference-hooks",
                         "read-write:ai-gateway-own-budget",
                         "read-write:ai-gateway-private-models",
                         "read-write:ai-gateway-rules",
@@ -304307,6 +304952,7 @@
                         "read:ai-gateway-budgets",
                         "read:ai-gateway-byok-credentials",
                         "read:ai-gateway-guardrails",
+                        "read:ai-gateway-inference-hooks",
                         "read:ai-gateway-private-models",
                         "read:ai-gateway-rules",
                         "read:ai-gateway-virtual-model-configs",
@@ -304345,6 +304991,7 @@
                         "read:web-analytics",
                         "read:webhooks",
                         "use:ai-gateway",
+                        "use:kms",
                         "use:private-npm",
                         "use:project-flags-overrides-non-production",
                         "use:project-flags-overrides-production"
@@ -305881,6 +306528,46 @@
                   "organizationId",
                   "teamId",
                   "teamSlug"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "next": {
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "enum": [
+                          "optional",
+                          "required"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ],
+                    "type": "object"
+                  },
+                  "previous": {
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "enum": [
+                          "optional",
+                          "required"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "next",
+                  "previous"
                 ],
                 "type": "object",
                 "description": "The payload of the event, if requested."
@@ -308974,6 +309661,35 @@
               },
               {
                 "properties": {
+                  "invoiceId": {
+                    "type": "string"
+                  },
+                  "modificationCount": {
+                    "type": "number"
+                  },
+                  "newInvoiceId": {
+                    "type": "string"
+                  },
+                  "originalInvoiceLinked": {
+                    "type": "boolean",
+                    "enum": [
+                      false,
+                      true
+                    ],
+                    "description": "False when the new invoice was sent but the original wasn't updated to list it."
+                  }
+                },
+                "required": [
+                  "invoiceId",
+                  "modificationCount",
+                  "newInvoiceId",
+                  "originalInvoiceLinked"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "subscriptionId": {
                     "type": "string"
                   }
@@ -309649,6 +310365,46 @@
                 },
                 "required": [
                   "projectId"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "blockedUntil": {
+                    "type": "number",
+                    "description": "When the pause would have ended on its own, in epoch milliseconds."
+                  },
+                  "budgetId": {
+                    "type": "string",
+                    "description": "The budget whose pause was lifted."
+                  },
+                  "budgetScope": {
+                    "type": "string",
+                    "enum": [
+                      "organization",
+                      "product",
+                      "product_group",
+                      "project",
+                      "team"
+                    ]
+                  },
+                  "budgetScopeId": {
+                    "type": "string",
+                    "description": "The budget's product id or product group slug."
+                  },
+                  "feature": {
+                    "type": "string",
+                    "description": "The feature block that was paused, such as `sandbox`."
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Stored because Activity clients can't resolve product names."
+                  }
+                },
+                "required": [
+                  "budgetId",
+                  "feature"
                 ],
                 "type": "object",
                 "description": "The payload of the event, if requested."
@@ -311855,6 +312611,18 @@
                           false,
                           true
                         ]
+                      },
+                      "repositoriesWithAttachScreenshots": {
+                        "type": "number"
+                      },
+                      "repositoriesWithAutofix": {
+                        "type": "number"
+                      },
+                      "repositoriesWithoutAttachScreenshots": {
+                        "type": "number"
+                      },
+                      "repositoriesWithoutAutofix": {
+                        "type": "number"
                       }
                     },
                     "required": [
@@ -311892,6 +312660,18 @@
                           false,
                           true
                         ]
+                      },
+                      "repositoriesWithAttachScreenshots": {
+                        "type": "number"
+                      },
+                      "repositoriesWithAutofix": {
+                        "type": "number"
+                      },
+                      "repositoriesWithoutAttachScreenshots": {
+                        "type": "number"
+                      },
+                      "repositoriesWithoutAutofix": {
+                        "type": "number"
                       }
                     },
                     "required": [
@@ -312778,6 +313558,10 @@
                   "issuerUrl": {
                     "type": "string",
                     "description": "OIDC issuer (`iss`) of the token that authenticated the request. Present for OIDC-authenticated flows: the token-exchange grant, or `client_credentials` with the `oidc_token` client-authentication method."
+                  },
+                  "oidcJti": {
+                    "type": "string",
+                    "description": "`jti` claim of the OIDC token, when it has one. Lets the issuance be matched against the OIDC provider's own logs."
                   },
                   "oidcSubject": {
                     "type": "string",
@@ -314222,6 +315006,7 @@
               "integration-secret-rotated",
               "invoice-modified",
               "invoice-refunded",
+              "invoice-reissued",
               "kms-issuer-created",
               "kms-issuer-deleted",
               "kms-issuer-key-activated",
@@ -314303,6 +315088,8 @@
               "oidc-policy-deleted",
               "oidc-policy-updated",
               "oidc-policy-used-to-obtain-app-token",
+              "org-firewall-config-modified",
+              "org-firewall-config-promoted",
               "organization-admin-grant",
               "organization-admin-invite-revoked",
               "organization-admin-removed",
@@ -314320,6 +315107,7 @@
               "organization-emu-domains-merged",
               "organization-emu-team-updated",
               "organization-emu-updated",
+              "organization-mfa-updated",
               "organization-name-update",
               "organization-slug-update",
               "organization-sso-adopted",
@@ -314368,7 +315156,9 @@
               "preview-deployment-suffix-update",
               "privatelink-endpoint-created",
               "privatelink-endpoint-deleted",
+              "privatelink-endpoint-reconciled",
               "privatelink-endpoint-updated",
+              "product-resumed",
               "production-branch-updated",
               "project-add-alias",
               "project-add-redirect",
@@ -314732,6 +315522,7 @@
               "vercel-ci-task-analysis-created",
               "vercel-postgres-database-created",
               "vercel-postgres-database-deleted",
+              "vercel-postgres-database-token-created",
               "vercel-postgres-pool-tier-changed",
               "vercel-postgres-sql-query-executed",
               "vercel-toolbar",
@@ -315374,6 +316165,7 @@
               "integration-secret-rotated",
               "invoice-modified",
               "invoice-refunded",
+              "invoice-reissued",
               "kms-issuer-created",
               "kms-issuer-deleted",
               "kms-issuer-key-activated",
@@ -315455,6 +316247,8 @@
               "oidc-policy-deleted",
               "oidc-policy-updated",
               "oidc-policy-used-to-obtain-app-token",
+              "org-firewall-config-modified",
+              "org-firewall-config-promoted",
               "organization-admin-grant",
               "organization-admin-invite-revoked",
               "organization-admin-removed",
@@ -315472,6 +316266,7 @@
               "organization-emu-domains-merged",
               "organization-emu-team-updated",
               "organization-emu-updated",
+              "organization-mfa-updated",
               "organization-name-update",
               "organization-slug-update",
               "organization-sso-adopted",
@@ -315520,7 +316315,9 @@
               "preview-deployment-suffix-update",
               "privatelink-endpoint-created",
               "privatelink-endpoint-deleted",
+              "privatelink-endpoint-reconciled",
               "privatelink-endpoint-updated",
+              "product-resumed",
               "production-branch-updated",
               "project-add-alias",
               "project-add-redirect",
@@ -315884,6 +316681,7 @@
               "vercel-ci-task-analysis-created",
               "vercel-postgres-database-created",
               "vercel-postgres-database-deleted",
+              "vercel-postgres-database-token-created",
               "vercel-postgres-pool-tier-changed",
               "vercel-postgres-sql-query-executed",
               "vercel-toolbar",
@@ -316284,6 +317082,7 @@
                 "integration-secret-rotated",
                 "invoice-modified",
                 "invoice-refunded",
+                "invoice-reissued",
                 "kms-issuer-created",
                 "kms-issuer-deleted",
                 "kms-issuer-key-activated",
@@ -316365,6 +317164,8 @@
                 "oidc-policy-deleted",
                 "oidc-policy-updated",
                 "oidc-policy-used-to-obtain-app-token",
+                "org-firewall-config-modified",
+                "org-firewall-config-promoted",
                 "organization-admin-grant",
                 "organization-admin-invite-revoked",
                 "organization-admin-removed",
@@ -316382,6 +317183,7 @@
                 "organization-emu-domains-merged",
                 "organization-emu-team-updated",
                 "organization-emu-updated",
+                "organization-mfa-updated",
                 "organization-name-update",
                 "organization-slug-update",
                 "organization-sso-adopted",
@@ -316430,7 +317232,9 @@
                 "preview-deployment-suffix-update",
                 "privatelink-endpoint-created",
                 "privatelink-endpoint-deleted",
+                "privatelink-endpoint-reconciled",
                 "privatelink-endpoint-updated",
+                "product-resumed",
                 "production-branch-updated",
                 "project-add-alias",
                 "project-add-redirect",
@@ -316794,6 +317598,7 @@
                 "vercel-ci-task-analysis-created",
                 "vercel-postgres-database-created",
                 "vercel-postgres-database-deleted",
+                "vercel-postgres-database-token-created",
                 "vercel-postgres-pool-tier-changed",
                 "vercel-postgres-sql-query-executed",
                 "vercel-toolbar",
