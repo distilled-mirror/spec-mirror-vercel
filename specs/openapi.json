@@ -278125,6 +278125,12 @@
           },
           "410": {
             "description": "Invalid API version."
+          },
+          "500": {
+            "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -288261,6 +288267,22 @@
                   "scheduleId",
                   "scheduleName",
                   "updatedFields"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "runId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "runId"
                 ],
                 "type": "object",
                 "description": "The payload of the event, if requested."
@@ -312018,6 +312040,47 @@
                 "properties": {
                   "blockedUntil": {
                     "type": "number",
+                    "description": "When the pause ends unless the team resumes it, in epoch milliseconds."
+                  },
+                  "budgetId": {
+                    "type": "string",
+                    "description": "The budget that paused the product."
+                  },
+                  "budgetScope": {
+                    "type": "string",
+                    "enum": [
+                      "organization",
+                      "product",
+                      "product_group",
+                      "project",
+                      "team"
+                    ]
+                  },
+                  "budgetScopeId": {
+                    "type": "string",
+                    "description": "The budget's product group slug."
+                  },
+                  "feature": {
+                    "type": "string",
+                    "description": "The feature block that holds the pause, such as `sandbox`."
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Stored because Activity clients can't resolve product names."
+                  }
+                },
+                "required": [
+                  "blockedUntil",
+                  "budgetId",
+                  "feature"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "blockedUntil": {
+                    "type": "number",
                     "description": "When the pause would have ended on its own, in epoch milliseconds."
                   },
                   "budgetId": {
@@ -316803,6 +316866,7 @@
               "privatelink-endpoint-deleted",
               "privatelink-endpoint-reconciled",
               "privatelink-endpoint-updated",
+              "product-paused",
               "product-resumed",
               "production-branch-updated",
               "project-add-alias",
@@ -317182,6 +317246,7 @@
               "webhook-deleted",
               "webhook-updated",
               "workflow-deployment-key-accessed",
+              "workflow-run-reenqueued",
               "xaa-updated"
             ],
             "description": "The type of the event.",
@@ -317962,6 +318027,7 @@
               "privatelink-endpoint-deleted",
               "privatelink-endpoint-reconciled",
               "privatelink-endpoint-updated",
+              "product-paused",
               "product-resumed",
               "production-branch-updated",
               "project-add-alias",
@@ -318341,6 +318407,7 @@
               "webhook-deleted",
               "webhook-updated",
               "workflow-deployment-key-accessed",
+              "workflow-run-reenqueued",
               "xaa-updated"
             ],
             "description": "The name of the event type.",
@@ -318879,6 +318946,7 @@
                 "privatelink-endpoint-deleted",
                 "privatelink-endpoint-reconciled",
                 "privatelink-endpoint-updated",
+                "product-paused",
                 "product-resumed",
                 "production-branch-updated",
                 "project-add-alias",
@@ -319258,6 +319326,7 @@
                 "webhook-deleted",
                 "webhook-updated",
                 "workflow-deployment-key-accessed",
+                "workflow-run-reenqueued",
                 "xaa-updated"
               ],
               "description": "Event type names that supersede this deprecated event type."
