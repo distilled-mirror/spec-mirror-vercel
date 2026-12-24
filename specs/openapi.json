@@ -112550,7 +112550,7 @@
         ]
       },
       "post": {
-        "description": "Create a new team under an organization, or add an existing team. In `mode: \"create\"`, pass `slug` and `name` to create a new child team. In `mode: \"create\"`, `billingPlan` is optional and defaults to `platform`. In `mode: \"link\"`, pass `teamId` or `slug` to add an existing team. In `mode: \"link\"`, `billingPlan` is required (`platform` or `enterprise`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.",
+        "description": "Create a new team under an organization, or add an existing team. In `mode: \"create\"`, pass `slug` and `name` to create a new child team. In `mode: \"create\"`, `billingPlan` is optional and defaults to `platform`. In `mode: \"link\"`, pass `teamId` or `slug` to add an existing team. In `mode: \"link\"`, `billingPlan` is required (`platform` or `enterprise`). When the organization requires MFA, the team must already enforce MFA locally or the request fails with `409` (`team_mfa_enforcement_required`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.",
         "operationId": "addOrganizationTeam",
         "security": [
           {
@@ -112585,7 +112585,7 @@
             "description": ""
           },
           "409": {
-            "description": ""
+            "description": "`team_mfa_enforcement_required`: The organization requires MFA and the target team does not enforce MFA locally."
           },
           "410": {
             "description": ""
@@ -207125,6 +207125,7 @@
                     "example": "node24"
                   },
                   "architecture": {
+                    "description": "The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.",
                     "type": "string",
                     "enum": [
                       "amd64",
@@ -209752,7 +209753,7 @@
         }
       },
       "delete": {
-        "description": "Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.",
+        "description": "Deletes a sandbox by name and stops its running session. The response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.",
         "operationId": "deleteSandbox",
         "security": [
           {
@@ -213129,6 +213130,7 @@
                     ]
                   },
                   "architecture": {
+                    "description": "The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.",
                     "type": "string",
                     "enum": [
                       "amd64",
@@ -214911,6 +214913,7 @@
                     ]
                   },
                   "architecture": {
+                    "description": "The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.",
                     "type": "string",
                     "enum": [
                       "amd64",
@@ -264033,7 +264036,7 @@
     },
     "/v1/teams/{teamId}": {
       "delete": {
-        "description": "Delete a team under your account. You need to send a `DELETE` request with the desired team `id`. An optional array of reasons for deletion may also be sent. Enterprise teams can only be deleted in test billing mode and when not linked to an organization. Enterprise children of an organization cannot be deleted.",
+        "description": "Delete a team under your account. You need to send a `DELETE` request with the desired team `id`. An optional array of reasons for deletion may also be sent. Enterprise teams can only be deleted in test billing mode and when not linked to an organization. Enterprise children of an organization cannot be deleted. The root team of an organization cannot be deleted while the organization exists.",
         "operationId": "deleteTeam",
         "security": [
           {
@@ -319472,6 +319475,31 @@
               },
               {
                 "properties": {
+                  "automationId": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "approved",
+                      "partial",
+                      "revoked"
+                    ]
+                  },
+                  "planTemplateId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "automationId",
+                  "outcome",
+                  "planTemplateId"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "eventId": {
                     "type": "string"
                   },
@@ -321535,6 +321563,7 @@
               "authorization-session-revoked",
               "authorize-git-deployment",
               "auto-expose-system-envs",
+              "automation-approval-changed",
               "avatar",
               "billing-settings-updated",
               "bulk-redirects-settings-updated",
@@ -322698,6 +322727,7 @@
               "authorization-session-revoked",
               "authorize-git-deployment",
               "auto-expose-system-envs",
+              "automation-approval-changed",
               "avatar",
               "billing-settings-updated",
               "bulk-redirects-settings-updated",
@@ -323619,6 +323649,7 @@
                 "authorization-session-revoked",
                 "authorize-git-deployment",
                 "auto-expose-system-envs",
+                "automation-approval-changed",
                 "avatar",
                 "billing-settings-updated",
                 "bulk-redirects-settings-updated",
