@@ -1514,7 +1514,7 @@
             }
           },
           "400": {
-            "description": "The request is invalid. When present, `error.issues` identifies invalid fields by their dot-separated paths.",
+            "description": "The request is invalid. When present, `error.issues` identifies invalid fields by their dot-separated paths, and `error.message` summarizes the first one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1654,7 +1654,7 @@
       "post": {
         "operationId": "queryObservabilityMetrics",
         "summary": "Query metrics",
-        "description": "Calculates one or more system or custom metrics over a time range for a team or selected projects.\n\nQueries can filter events using KQL, group results by dimensions and combine metrics using arithmetic formulas. For example, a query can calculate the percentage of function invocations that returned a server error, grouped by route.\n\nThe response includes a summary for the full time range. Setting `bucketSeconds` or `calendarBucket` also returns a time series. Groups can be ranked by their values over the full range.\n\nWhen all metrics are custom, `groupBy` and KQL filters accept `plan`, `attributes.plan` and `attributes/'plan'` for the same key. Built-in and reserved names take precedence: `deploymentId` is a built-in dimension, while `attributes/'deploymentId'` is a custom attribute.\n\nSee `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions.",
+        "description": "Calculates one or more system or custom metrics over a time range for a team or selected projects.\n\nQueries can filter events using KQL, group results by dimensions and combine metrics using arithmetic formulas. For example, a query can calculate the percentage of function invocations that returned a server error, grouped by route.\n\nThe response includes a summary for the full time range. Setting `bucketSeconds` or `calendarBucket` also returns a time series. Groups can be ranked by their values over the full range.\n\nWhen all metrics are custom, `groupBy` and KQL filters accept `plan`, `attributes.plan` and `attributes/'plan'` for the same key. Built-in and reserved names take precedence: `deploymentId` is a built-in dimension, while `attributes/'deploymentId'` is a custom attribute.\n\nSee `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions. Built-in dimension names are camelCase, such as `requestPath` and `httpStatus`.",
         "parameters": [
           {
             "name": "teamId",
@@ -1763,7 +1763,7 @@
                                 "p99",
                                 "stddev"
                               ],
-                              "description": "Calculation applied to the matching observations. Supported aggregations depend on the metric. `count` counts rows rather than summing values."
+                              "description": "Calculation applied to the matching observations. Supported aggregations depend on the metric. For built-in `vercel.*.count` metrics, use `count`, not `sum` (`count` returns the total). For `*_count` and numeric measure metrics, `count` counts rows and `sum` sums values."
                             },
                             "per": {
                               "type": "string",
@@ -2074,7 +2074,7 @@
                       "end"
                     ],
                     "additionalProperties": false,
-                    "description": "Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits."
+                    "description": "Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits. Without Observability Plus, function and middleware queries must start within the last 30 minutes."
                   },
                   "cursor": {
                     "type": "string",
@@ -2602,7 +2602,7 @@
             }
           },
           "400": {
-            "description": "The request is invalid. When present, `error.issues` identifies invalid fields by their dot-separated paths.",
+            "description": "The request is invalid. When present, `error.issues` identifies invalid fields by their dot-separated paths, and `error.message` summarizes the first one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2900,7 +2900,7 @@
             }
           },
           "400": {
-            "description": "The request is invalid. When present, `error.issues` identifies invalid fields by their dot-separated paths.",
+            "description": "The request is invalid. When present, `error.issues` identifies invalid fields by their dot-separated paths, and `error.message` summarizes the first one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3135,7 +3135,7 @@
             }
           },
           "400": {
-            "description": "The request is invalid. When present, `error.issues` identifies invalid fields by their dot-separated paths.",
+            "description": "The request is invalid. When present, `error.issues` identifies invalid fields by their dot-separated paths, and `error.message` summarizes the first one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3382,7 +3382,7 @@
             }
           },
           "400": {
-            "description": "The request is invalid. When present, `error.issues` identifies invalid fields by their dot-separated paths.",
+            "description": "The request is invalid. When present, `error.issues` identifies invalid fields by their dot-separated paths, and `error.message` summarizes the first one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3547,7 +3547,7 @@
             }
           },
           "400": {
-            "description": "The request is invalid. When present, `error.issues` identifies invalid fields by their dot-separated paths.",
+            "description": "The request is invalid. When present, `error.issues` identifies invalid fields by their dot-separated paths, and `error.message` summarizes the first one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -112791,7 +112791,7 @@
     },
     "/v1/organizations/{organizationId}/teams/{targetTeamId}/dsync": {
       "put": {
-        "description": "Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.",
+        "description": "Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. When `organizations-dsync-exclusive` is on, a team that has its own directory connection can be moved to the Organization's Directory Sync only with `replaceLocalDirectory`. That removes the connection and keeps its members as manually managed members. Without it, the request fails with `local_directory_exists`. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set. Moving a team back to `team` while the Organization's directory is syncing keeps the members that directory grants, as direct members. The response then still has `dsyncMode: organization` and adds `dsyncExitStartedAt`. The mode changes once those memberships are written. Until then, other mode changes are refused with `dsync_exit_in_progress`, and repeating the move to `team` resumes the work.",
         "operationId": "putOrganizationTeamDsync",
         "security": [
           {
@@ -112809,6 +112809,9 @@
               "application/json": {
                 "schema": {
                   "properties": {
+                    "dsyncExitStartedAt": {
+                      "type": "string"
+                    },
                     "dsyncMode": {
                       "type": "string",
                       "enum": [
@@ -112824,6 +112827,7 @@
                     }
                   },
                   "required": [
+                    "dsyncExitStartedAt",
                     "dsyncMode",
                     "organizationId",
                     "teamId"
@@ -112914,6 +112918,10 @@
                   "overrideLockout": {
                     "type": "boolean",
                     "description": "Change the root team's mode even if it would leave it without an owner or an Organization Admin."
+                  },
+                  "replaceLocalDirectory": {
+                    "type": "boolean",
+                    "description": "Remove the team's own Directory Sync connection when moving it to the Organization's Directory Sync. Its members stay as manually managed members."
                   }
                 }
               }
@@ -313375,6 +313383,14 @@
                     ],
                     "type": "object"
                   },
+                  "startedExit": {
+                    "type": "boolean",
+                    "enum": [
+                      false,
+                      true
+                    ],
+                    "description": "True when this records the start of a move off organization Directory Sync. The team switches to `next.dsyncMode` after a job writes the directory's members as stored memberships."
+                  },
                   "teamId": {
                     "type": "string"
                   },
@@ -320859,6 +320875,10 @@
                     "nullable": true,
                     "type": "string"
                   },
+                  "organizationId": {
+                    "type": "string",
+                    "description": "Present when the token is an Organization token."
+                  },
                   "organizationScope": {
                     "type": "boolean",
                     "enum": [
@@ -320866,6 +320886,10 @@
                       true
                     ],
                     "description": "Present when the token is also scoped to the Organization backing team, granting OrgAdmin access to child teams after the Organization enforces SSO."
+                  },
+                  "organizationSlug": {
+                    "type": "string",
+                    "description": "Present when the token is an Organization token."
                   },
                   "origin": {
                     "type": "string",
@@ -321070,6 +321094,14 @@
                       "v0",
                       "vercel"
                     ]
+                  },
+                  "organizationId": {
+                    "type": "string",
+                    "description": "Present when the token is an Organization token."
+                  },
+                  "organizationSlug": {
+                    "type": "string",
+                    "description": "Present when the token is an Organization token."
                   },
                   "origin": {
                     "type": "string",
@@ -326028,6 +326060,10 @@
             "type": "string",
             "description": "ISO timestamp of when the team was linked to the organization."
           },
+          "dsyncExitStartedAt": {
+            "type": "string",
+            "description": "When the team started leaving the organization's Directory Sync. Present only while the memberships the directory grants are being written as stored rows; `dsyncMode` stays `organization` until that finishes."
+          },
           "dsyncMode": {
             "type": "string",
             "enum": [
@@ -326164,6 +326200,10 @@
           },
           "createdAt": {
             "type": "string"
+          },
+          "dsyncExitStartedAt": {
+            "type": "string",
+            "description": "When the team started leaving the organization's Directory Sync. Present only while the memberships the directory grants are being written as stored rows; `dsyncMode` stays `organization` until that finishes."
           },
           "dsyncMode": {
             "type": "string",
@@ -329062,6 +329102,11 @@
           "name": {
             "type": "string",
             "description": "The human-readable name of the token."
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "The identifier of the Organization that the token belongs to. Only present on Organization tokens.",
+            "example": "org_1a2b3c4d5e6f7g8h9i0j"
           },
           "origin": {
             "type": "string",
