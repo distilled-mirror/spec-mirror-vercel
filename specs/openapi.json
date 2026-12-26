@@ -10889,6 +10889,10 @@
                                                         "description": "Starts at subscription activation. Finite targets must share a supported billing cadence."
                                                       }
                                                     ]
+                                                  },
+                                                  "name": {
+                                                    "type": "string",
+                                                    "description": "Optional name for the discount recorded in Orb subscription discount metadata and payment-time credit grant attribution"
                                                   }
                                                 },
                                                 "required": [
