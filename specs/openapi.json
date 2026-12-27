@@ -63818,6 +63818,10 @@
                                 }
                               }
                             ]
+                          },
+                          "staticIp": {
+                            "type": "boolean",
+                            "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`."
                           }
                         }
                       },
@@ -63924,6 +63928,10 @@
                                 }
                               }
                             ]
+                          },
+                          "staticIp": {
+                            "type": "boolean",
+                            "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`."
                           }
                         }
                       },
@@ -68663,6 +68671,10 @@
                                 }
                               }
                             ]
+                          },
+                          "staticIp": {
+                            "type": "boolean",
+                            "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`."
                           }
                         }
                       },
@@ -68769,6 +68781,10 @@
                                 }
                               }
                             ]
+                          },
+                          "staticIp": {
+                            "type": "boolean",
+                            "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`."
                           }
                         }
                       },
@@ -69184,6 +69200,10 @@
                                 }
                               }
                             ]
+                          },
+                          "staticIp": {
+                            "type": "boolean",
+                            "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`."
                           }
                         }
                       },
@@ -69290,6 +69310,10 @@
                                 }
                               }
                             ]
+                          },
+                          "staticIp": {
+                            "type": "boolean",
+                            "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`."
                           }
                         }
                       },
@@ -298325,6 +298349,38 @@
                   },
                   "integrationName": {
                     "type": "string"
+                  },
+                  "staticIp": {
+                    "type": "boolean",
+                    "enum": [
+                      false,
+                      true
+                    ],
+                    "description": "Present when the drain's deliveries egress from Vercel's static IPs."
+                  }
+                },
+                "required": [
+                  "drainName",
+                  "drainUrl"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "drainName": {
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "drainUrl": {
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "integrationName": {
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -298345,6 +298401,46 @@
                   }
                 },
                 "required": [
+                  "drainUrl"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "drainName": {
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "drainUrl": {
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "integrationName": {
+                    "type": "string"
+                  },
+                  "previousStaticIp": {
+                    "type": "boolean",
+                    "enum": [
+                      false,
+                      true
+                    ],
+                    "description": "Whether the drain's deliveries egressed from Vercel's static IPs before the update, when the setting changed."
+                  },
+                  "staticIp": {
+                    "type": "boolean",
+                    "enum": [
+                      false,
+                      true
+                    ],
+                    "description": "Whether the drain's deliveries egress from Vercel's static IPs after the update, when the setting changed."
+                  }
+                },
+                "required": [
+                  "drainName",
                   "drainUrl"
                 ],
                 "type": "object",
