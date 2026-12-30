@@ -298350,6 +298350,14 @@
                   "integrationName": {
                     "type": "string"
                   },
+                  "oidcAuthMode": {
+                    "type": "string",
+                    "enum": [
+                      "jwt_bearer",
+                      "token_exchange"
+                    ],
+                    "description": "Present when the drain's deliveries authenticate with OIDC."
+                  },
                   "staticIp": {
                     "type": "boolean",
                     "enum": [
@@ -298368,30 +298376,6 @@
               },
               {
                 "properties": {
-                  "drainName": {
-                    "nullable": true,
-                    "type": "string"
-                  },
-                  "drainUrl": {
-                    "nullable": true,
-                    "type": "string"
-                  },
-                  "id": {
-                    "type": "string"
-                  },
-                  "integrationName": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "drainName",
-                  "drainUrl"
-                ],
-                "type": "object",
-                "description": "The payload of the event, if requested."
-              },
-              {
-                "properties": {
                   "drainUrl": {
                     "nullable": true,
                     "type": "string"
@@ -298421,6 +298405,24 @@
                   },
                   "integrationName": {
                     "type": "string"
+                  },
+                  "oidcAuthMode": {
+                    "type": "string",
+                    "enum": [
+                      "jwt_bearer",
+                      "none",
+                      "token_exchange"
+                    ],
+                    "description": "The drain's OIDC authentication mode after the update, when the mode changed; 'none' when OIDC is off."
+                  },
+                  "previousOidcAuthMode": {
+                    "type": "string",
+                    "enum": [
+                      "jwt_bearer",
+                      "none",
+                      "token_exchange"
+                    ],
+                    "description": "The drain's OIDC authentication mode before the update, when the mode changed; 'none' when OIDC was off."
                   },
                   "previousStaticIp": {
                     "type": "boolean",
@@ -306735,6 +306737,12 @@
                   "externalId": {
                     "type": "string"
                   },
+                  "name": {
+                    "type": "string"
+                  },
+                  "namespace": {
+                    "type": "string"
+                  },
                   "namespaceId": {
                     "type": "string"
                   },
@@ -306745,8 +306753,7 @@
                 "required": [
                   "claimed",
                   "externalId",
-                  "namespaceId",
-                  "projectId"
+                  "namespaceId"
                 ],
                 "type": "object",
                 "description": "The payload of the event, if requested."
