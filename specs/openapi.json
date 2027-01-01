@@ -319709,6 +319709,7 @@
                         "enum": [
                           "all",
                           "none",
+                          "project-linked",
                           "selected"
                         ]
                       }
@@ -319723,6 +319724,7 @@
                         "enum": [
                           "all",
                           "none",
+                          "project-linked",
                           "selected"
                         ]
                       }
@@ -319768,6 +319770,7 @@
                         "enum": [
                           "all",
                           "none",
+                          "project-linked",
                           "selected"
                         ]
                       }
@@ -319806,6 +319809,7 @@
                         "enum": [
                           "all",
                           "none",
+                          "project-linked",
                           "selected"
                         ]
                       }
@@ -319840,6 +319844,7 @@
                         "enum": [
                           "all",
                           "none",
+                          "project-linked",
                           "selected"
                         ]
                       },
@@ -319889,6 +319894,7 @@
                         "enum": [
                           "all",
                           "none",
+                          "project-linked",
                           "selected"
                         ]
                       },
